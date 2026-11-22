@@ -1,8 +1,5 @@
 <script lang="ts">
-	/**
-	 * Установить свою фавиконку
-	 */
-	// import favicon from '#lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 	import '#lib/styles/index.css';
     import 'katex/dist/katex.min.css';
@@ -25,8 +22,7 @@
 </script>
 
 <svelte:head>
-	<!-- Установить свою фавиконку -->
-	<!-- <link rel="icon" href={favicon} /> -->
+    <link rel="icon" href={favicon} />
 </svelte:head>
 
 {@render children()}
