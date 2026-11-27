@@ -4,8 +4,9 @@ import { toRadians } from "../utils/toRadians";
 import { Drawer } from "../Drawer/Drawer";
 import type { TPhasorVectorData, TCtxLine, TCtxPoint, TPhasorVectorStyle, TPhasorAxisOrientation, TPhasorSettings, TPhasorStaticFrame, TPhasorDynamicFrame, TPhasorInteractiveState, TPhasorEventName, TPhasorEventHandler } from "./types";
 import type { TComplex } from "../Complex/types";
+import type { IDrawerSubclass } from "../Drawer/types";
 
-export class Phasor extends Drawer {
+export class Phasor extends Drawer implements IDrawerSubclass {
     static settings: TPhasorSettings = {
         radialGridStep: 15,
 
