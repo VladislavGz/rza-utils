@@ -1,0 +1,151 @@
+<script lang="ts">
+	import ErrorComponent from '#lib/ui-kit/ErrorComponent.svelte';
+	import FileInput from '#lib/ui-kit/FileInput.svelte';
+	import Loader from '#lib/ui-kit/Loader.svelte';
+	import Tabs from '#lib/ui-kit/Tabs.svelte';
+	import { getId } from '#lib/utils/getId.ts';
+	import UpsideToolbar from './components/UpsideToolbar.svelte';
+	import VahComponent from './components/VahComponent.svelte';
+	import type { TVahFile, TVahViewerState } from './types';
+	import { parseVahContent } from './utils/utils';
+
+	const vvState = $state<TVahViewerState>({
+		files: [],
+		activeTabId: null
+	});
+
+	const viewedVahFile = $derived<TVahFile | null>(
+		vvState.files.find((file) => file.id === vvState.activeTabId) || null
+	);
+
+	const maxFilesCount: number = 100;
+	const format: string = '.r21_transI';
+
+	const error: Error | null = $derived.by(() => {
+		if (vvState.files.length > maxFilesCount)
+			return new Error(
+				`Открыто слишком много файлов (${vvState.files.length}). Выберите не более ${maxFilesCount} файлов`
+			);
+		return null;
+	});
+
+	$inspect(vvState.files);
+
+	const handleInput = (files: FileList) => {
+		const vahFiles: TVahFile[] = Array.from(files).map((file) => {
+			const vahFile = $state<TVahFile>({
+				id: getId(),
+				name: file.name,
+				content: { status: 'loading' }
+			});
+
+			parseVahContent(file).then((result) => {
+				vahFile.content = result;
+			});
+
+			return vahFile;
+		});
+
+		vvState.files.push(...vahFiles);
+
+		if (!vvState.activeTabId) {
+			vvState.activeTabId = vvState.files[0]?.id || null;
+		}
+	};
+
+	const resetState = () => {
+		vvState.files = [];
+        vvState.activeTabId = null;
+	};
+
+	const closeFile = (fileId: string) => {
+        const index = vvState.files.findIndex(file => file.id === fileId);
+        if (index === - 1) return;
+
+        vvState.files.splice(index, 1);
+
+        if (vvState.files.length) {
+            if (vvState.activeTabId === fileId) {
+                vvState.activeTabId = vvState.files[index] ? vvState.files[index].id : vvState.files[index - 1].id;
+            }
+        } else {
+            vvState.activeTabId = null;
+        }
+    };
+</script>
+
+<div class="vah-viewer">
+	<UpsideToolbar />
+	{#if vvState.files.length}
+		{#if error}
+			<ErrorComponent message={error.message} button="Ок" onClick={resetState} />
+		{:else}
+			<div class="vah-content-container">
+				{#if viewedVahFile}
+					{#if viewedVahFile.content.status === 'loading'}
+						<Loader />
+					{:else if viewedVahFile.content.status === 'success'}
+						<VahComponent content={viewedVahFile.content} />
+					{:else}
+						<ErrorComponent
+							message={viewedVahFile.content.message}
+							button="Закрыть файл"
+							onClick={() => {
+								closeFile(viewedVahFile.id);
+							}}
+						/>
+					{/if}
+				{/if}
+
+				<Tabs
+					tabs={vvState.files}
+					activeTabId={vvState.activeTabId}
+					onChange={(id) => {
+						vvState.activeTabId = id;
+					}}
+				/>
+			</div>
+		{/if}
+	{:else}
+		<div class="input-wrapper">
+			<FileInput
+				accept={format}
+				text="Поддерживаются файлы формата {format}"
+				oninput={handleInput}
+				multiple={true}
+			/>
+		</div>
+	{/if}
+</div>
+
+<style>
+	.vah-viewer {
+		width: 100%;
+		height: 100vh;
+        max-height: 100vh;
+
+		padding: 0 12px;
+
+		display: flex;
+		flex-direction: column;
+        
+	}
+
+	.input-wrapper {
+		width: 100%;
+		height: 100%;
+
+		padding: 26px;
+	}
+
+	.vah-content-container {
+		width: 100%;
+		height: 100%;
+
+        display: grid;
+		grid-template-rows: 1fr 60px;
+        grid-template-columns: 1fr;
+
+        overflow: hidden;
+	}
+</style>
