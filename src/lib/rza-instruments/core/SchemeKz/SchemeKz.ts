@@ -1,8 +1,9 @@
 import type { TColorMode } from "#lib/types/types.ts";
 import { Drawer } from "../Drawer/Drawer";
+import type { IDrawerSubclass } from "../Drawer/types";
 import type { TSchemeKzDynamicFrame, TSchemeKzEventHandler, TSchemeKzEventName, TSchemeKzSettings, TSchemeKzStaticFrame } from "./types";
 
-export class SchemeKz extends Drawer {
+export class SchemeKz extends Drawer implements IDrawerSubclass {
     static settings: TSchemeKzSettings = {
         style: {
             dark: {
