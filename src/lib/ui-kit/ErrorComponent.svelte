@@ -7,10 +7,18 @@
 	type TErrorComponentProps = {
 		font?: TFont;
 		icon?: 'error' | 'dev';
+		button?: string | null;
+		onClick?: (() => void) | null;
 		message: string;
 	};
 
-	const { font = 'main', icon = 'error', message }: TErrorComponentProps = $props();
+	const {
+		font = 'main',
+		icon = 'error',
+		button = null,
+		onClick = null,
+		message
+	}: TErrorComponentProps = $props();
 </script>
 
 <div class="error">
@@ -22,6 +30,11 @@
 		{/if}
 	</Icon>
 	<p class="g-main-text message _g-font-{font}">{message}</p>
+	{#if button}
+		<button class="g-main-text _g-font-main button" onclick={onClick}>
+			{button}
+		</button>
+	{/if}
 </div>
 
 <style>
@@ -39,5 +52,23 @@
 
 	.message {
 		text-align: center;
+	}
+
+	.button {
+		display: block;
+		width: 180px;
+		height: 40px;
+		align-content: center;
+
+		text-align: center;
+		border-radius: 20px;
+		background-color: var(--bg-main-color-0);
+
+		transition: background-color 0.1s ease-in;
+		cursor: pointer;
+
+		&:hover {
+			background-color: var(--bg-main-color-p100);
+		}
 	}
 </style>
