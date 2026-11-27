@@ -1,8 +1,25 @@
+import type { TColorMode } from "#lib/types/types.ts";
+
 interface IDrawerEventBase {
     eventName: string;
 }
 
 export type TMouseButton = 'L' | 'C' | 'R' | null;
+
+/**
+ * Интерфейс для классов, наследуемых от Drawer
+ */
+export interface IDrawerSubclass {
+    destroy: () => void;
+    rerender: () => void;
+    rerenderStatic: () => void;
+    rerenderDynamic: () => void;
+    setColorMode: (colorMode: TColorMode) => void;
+    renderStatic: () => void;
+    renderDynamic: () => void;
+    clearStatic: () => void;
+    clearDynamic: () => void;
+}
 
 export interface IDrawerResizeEvent extends IDrawerEventBase {
     eventName: 'resize';
