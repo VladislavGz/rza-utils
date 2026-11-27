@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>Инструменты релейщика | Просмотр ВАХ</title>
+	<title>Просмотр ВАХ | Инструменты релейщика</title>
 	<!-- TODO: добавить SEO-теги -->
 </svelte:head>
 
