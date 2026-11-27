@@ -62,3 +62,11 @@ export type TThemeState = {
 	theme: TTheme;
 	currentColorMode: TColorMode;
 };
+
+/**
+ * Вкладка
+ */
+export type TTab = {
+	id: string;
+	name: string;
+}
