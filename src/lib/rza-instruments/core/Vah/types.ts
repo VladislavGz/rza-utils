@@ -1,0 +1,57 @@
+import type { TVahTable } from "#lib/rza-instruments/vah-viewer/types.ts";
+import type { TCtxPoint } from "../Drawer/types"
+
+/**
+ * Масштаб графика ВАХ
+ */
+export type TVahScale = {
+    /**
+     * Масштаб по току (А/px)
+     */
+    currentScale: number;
+
+    /**
+     * Масштаб по напряжению (V/px)
+     */
+    voltageScale: number;
+}
+
+/**
+ * Объект статического кадра графика ВАХ
+ */
+export type TVahStaticFrame = {
+    /**
+     * Непосредственно данные для отрисовки ВАХ
+     */
+    data: TVahTable[];
+
+    /**
+     * Масштаб
+     */
+    scale: TVahScale;
+
+    /**
+     * Смещение
+     */
+    origin: TCtxPoint;
+}
+
+/**
+ * Объект динамического кадра графика ВАХ
+ */
+export type TVahDynamicFrame = {
+    /**
+     * Положение курсора
+     */
+    cursor: TCtxPoint | null;
+}
+
+/**
+ * Объект настроект графика ВАХ
+ */
+export type TVahSettings = {
+    /**
+     * Постоянная масштабирования
+     */
+    scaleConst: number;
+}
