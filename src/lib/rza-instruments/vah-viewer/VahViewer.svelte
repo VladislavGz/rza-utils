@@ -105,6 +105,9 @@
 					onChange={(id) => {
 						vvState.activeTabId = id;
 					}}
+					onClose={(id) => {
+						closeFile(id);
+					}}
 				/>
 			</div>
 		{/if}
