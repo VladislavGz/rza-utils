@@ -55,23 +55,25 @@
 
 	const resetState = () => {
 		vvState.files = [];
-        vvState.activeTabId = null;
+		vvState.activeTabId = null;
 	};
 
 	const closeFile = (fileId: string) => {
-        const index = vvState.files.findIndex(file => file.id === fileId);
-        if (index === - 1) return;
+		const index = vvState.files.findIndex((file) => file.id === fileId);
+		if (index === -1) return;
 
-        vvState.files.splice(index, 1);
+		vvState.files.splice(index, 1);
 
-        if (vvState.files.length) {
-            if (vvState.activeTabId === fileId) {
-                vvState.activeTabId = vvState.files[index] ? vvState.files[index].id : vvState.files[index - 1].id;
-            }
-        } else {
-            vvState.activeTabId = null;
-        }
-    };
+		if (vvState.files.length) {
+			if (vvState.activeTabId === fileId) {
+				vvState.activeTabId = vvState.files[index]
+					? vvState.files[index].id
+					: vvState.files[index - 1].id;
+			}
+		} else {
+			vvState.activeTabId = null;
+		}
+	};
 </script>
 
 <div class="vah-viewer">
