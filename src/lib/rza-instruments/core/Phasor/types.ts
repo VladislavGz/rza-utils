@@ -1,5 +1,6 @@
 import type { TColorMode } from "#lib/types/types.ts";
 import type { TComplex } from "../Complex/types";
+import type { TCtxLine, TCtxPoint } from "../Drawer/types";
 
 /**
  * Стиль линии
@@ -69,22 +70,6 @@ export type TPhasorVectorData = {
 export type TPhasorAxisOrientation =
     'standart' //стандартная математическая (Re - вправо, Im - вверх)
     | 'alternative'; //повернутая на 90гр. (Re - вверх, Im - влево)
-
-/**
- * Точка в координатах контекста canvas
- */
-export type TCtxPoint = {
-    x: number;
-    y: number;
-}
-
-/**
- * Линия в координатах контекста canvas
- */
-export type TCtxLine = {
-    from: TCtxPoint;
-    to: TCtxPoint;
-}
 
 /**
  * Объект статического кадра фазора

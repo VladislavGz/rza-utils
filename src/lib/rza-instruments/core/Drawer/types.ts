@@ -1,5 +1,21 @@
 import type { TColorMode } from "#lib/types/types.ts";
 
+/**
+ * Точка в координатах контекста canvas
+ */
+export type TCtxPoint = {
+    x: number;
+    y: number;
+}
+
+/**
+ * Линия в координатах контекста canvas
+ */
+export type TCtxLine = {
+    from: TCtxPoint;
+    to: TCtxPoint;
+}
+
 interface IDrawerEventBase {
     eventName: string;
 }
