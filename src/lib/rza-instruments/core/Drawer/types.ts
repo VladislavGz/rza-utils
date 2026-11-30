@@ -16,6 +16,15 @@ export type TCtxLine = {
     to: TCtxPoint;
 }
 
+/**
+ * Клавиши-модификаторы для событий
+ */
+export type TModKeys = {
+    altKey: boolean;
+    ctrlKey: boolean;
+    shiftKey: boolean;
+}
+
 interface IDrawerEventBase {
     eventName: string;
 }
