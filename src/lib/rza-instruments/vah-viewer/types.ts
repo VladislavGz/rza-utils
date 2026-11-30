@@ -11,14 +11,20 @@ export type TVahFileInfo = {
 }
 
 /**
+ * Точка на пространстве графика ВАХ (в координатах ток-напряжение)
+ */
+export type TVahPoint = {
+    current: number;
+    voltage: number;
+}
+
+
+/**
  * Таблица ВАХ
  */
 export type TVahTable = {
     tableName: string;
-    points: Array<{
-        voltage: number;
-        current: number;
-    }>
+    points: TVahPoint[];
 }
 
 export type TVahContentSuccess = {
