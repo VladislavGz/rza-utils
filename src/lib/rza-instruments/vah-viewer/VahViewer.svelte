@@ -127,13 +127,12 @@
 	.vah-viewer {
 		width: 100%;
 		height: 100vh;
-        max-height: 100vh;
+		max-height: 100vh;
 
 		padding: 0 12px;
 
 		display: flex;
 		flex-direction: column;
-        
 	}
 
 	.input-wrapper {
@@ -147,10 +146,10 @@
 		width: 100%;
 		height: 100%;
 
-        display: grid;
-		grid-template-rows: 1fr 60px;
-        grid-template-columns: 1fr;
+		display: grid;
+		grid-template-rows: 1fr auto;
+		grid-template-columns: 1fr;
 
-        overflow: hidden;
+		overflow: hidden;
 	}
 </style>
