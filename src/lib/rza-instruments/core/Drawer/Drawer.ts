@@ -20,7 +20,12 @@ export abstract class Drawer {
             e.stopPropagation();
             this.#eventEmitter.wheel.forEach(callback => callback({
                 eventName: 'wheel',
-                sign: Math.sign(e.deltaY)
+                sign: Math.sign(e.deltaY),
+                modKeys: {
+                    altKey: e.altKey,
+                    ctrlKey: e.ctrlKey,
+                    shiftKey: e.shiftKey
+                }
             }));
         },
 

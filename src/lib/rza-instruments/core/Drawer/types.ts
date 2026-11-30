@@ -55,6 +55,7 @@ export interface IDrawerResizeEvent extends IDrawerEventBase {
 export interface IDrawerWheelEvent extends IDrawerEventBase {
     eventName: 'wheel';
     sign: number;
+    modKeys: TModKeys;
 }
 
 export interface IDrawerMouseEvent extends IDrawerEventBase {
