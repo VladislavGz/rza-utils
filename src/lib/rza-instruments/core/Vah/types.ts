@@ -32,6 +32,21 @@ export type TVahViewPosition = {
 }
 
 /**
+ * Настройки отображения
+ */
+export type TVahViewSettings = {
+    /**
+     * Сглаживание характеристик
+     */
+    useSmoothing: boolean;
+
+    /**
+     * Отображение точек храактеристики
+     */
+    showPoints: boolean;
+}
+
+/**
  * Объект статического кадра графика ВАХ
  */
 export type TVahStaticFrame = {
