@@ -20,6 +20,15 @@ export type TVahPoint = {
     voltage: number;
 }
 
+/**
+ * Стиль ВАХ для конкретной таблицы
+ */
+export type TVahStyle = {
+    color: string | null;
+    lineWidth: number | null;
+    lineStyle: TLineStyle | null;
+}
+
 
 /**
  * Таблица ВАХ
