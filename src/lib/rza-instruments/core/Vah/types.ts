@@ -56,6 +56,8 @@ export type TVahStaticFrame = {
     data: TVahTable[];
 
     viewPosition: TVahViewPosition;
+
+    viewSettings: TVahViewSettings;
 }
 
 /**
