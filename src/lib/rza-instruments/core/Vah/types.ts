@@ -62,3 +62,23 @@ export type TVahSettings = {
      */
     scaleConst: number;
 }
+
+export interface IVahScaleEvent {
+    eventName: 'scale';
+    scale: TVahScale;
+}
+
+export interface IVahMoveEvent {
+    eventName: 'move';
+    movement: TCtxPoint;
+}
+
+export type TVahEventMap = {
+    scale: IVahScaleEvent;
+    move: IVahMoveEvent;
+}
+
+export type TVahEventName = keyof TVahEventMap;
+
+export type TVahEventHandler<E extends TVahEventName = TVahEventName> =
+    (event: TVahEventMap[E]) => void;
