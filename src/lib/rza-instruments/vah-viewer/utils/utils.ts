@@ -116,6 +116,10 @@ export async function parseVahContent(file: File): Promise<TVahContent> {
                     x: 0,
                     y: 0
                 }
+            },
+            viewSettings: {
+                showPoints: true,
+                useSmoothing: true
             }
         }
     } catch (error) {
