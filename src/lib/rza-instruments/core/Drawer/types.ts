@@ -60,8 +60,8 @@ export interface IDrawerWheelEvent extends IDrawerEventBase {
 
 export interface IDrawerMouseEvent extends IDrawerEventBase {
     eventName: 'click' | 'mousemove' | 'mouseup' | 'mousedown' | 'mouseenter' | 'mouseleave';
-    x: number;
-    y: number;
+    position: TCtxPoint;
+    movement: TCtxPoint;
     button: TMouseButton;
 }
 
