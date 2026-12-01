@@ -37,6 +37,7 @@ export type TVahStyle = {
 export type TVahTable = {
     tableName: string;
     points: TVahPoint[];
+    style: TVahStyle;
 }
 
 export type TVahContentSuccess = {
