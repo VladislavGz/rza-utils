@@ -1,4 +1,4 @@
-import type { TVahViewPosition } from "../core/Vah/types";
+import type { TVahViewPosition, TVahViewSettings } from "../core/Vah/types";
 
 /**
  * Информация о файле
@@ -36,6 +36,7 @@ export type TVahContentSuccess = {
         data: TVahTable[]
     },
     viewPosition: TVahViewPosition;
+    viewSettings: TVahViewSettings;
 }
 
 type TVahContentError = {
