@@ -17,14 +17,9 @@ export type TVahScale = {
 }
 
 /**
- * Объект статического кадра графика ВАХ
+ * Позиция просмотра
  */
-export type TVahStaticFrame = {
-    /**
-     * Непосредственно данные для отрисовки ВАХ
-     */
-    data: TVahTable[];
-
+export type TVahViewPosition = {
     /**
      * Масштаб
      */
@@ -34,6 +29,18 @@ export type TVahStaticFrame = {
      * Смещение
      */
     origin: TCtxPoint;
+}
+
+/**
+ * Объект статического кадра графика ВАХ
+ */
+export type TVahStaticFrame = {
+    /**
+     * Непосредственно данные для отрисовки ВАХ
+     */
+    data: TVahTable[];
+
+    viewPosition: TVahViewPosition;
 }
 
 /**
