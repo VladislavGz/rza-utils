@@ -106,7 +106,17 @@ export async function parseVahContent(file: File): Promise<TVahContent> {
         const text = await file.text();
         return {
             status: 'success',
-            content: parseVahText(text)
+            content: parseVahText(text),
+            viewPosition: {
+                scale: {
+                    currentScale: 0.01,
+                    voltageScale: 1
+                },
+                origin: {
+                    x: 0,
+                    y: 0
+                }
+            }
         }
     } catch (error) {
         console.error(error);
