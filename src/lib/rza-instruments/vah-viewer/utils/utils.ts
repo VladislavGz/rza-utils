@@ -1,4 +1,5 @@
-import type { TVahContent, TVahFileInfo, TVahTable } from "../types";
+import type { TLineStyle } from "#lib/rza-instruments/core/Phasor/types.ts";
+import type { TVahContent, TVahFileInfo, TVahStyle, TVahTable } from "../types";
 
 function getAttr(el: Element | null | undefined, name: string): string {
     return el?.getAttribute(name) ?? '';
@@ -30,6 +31,28 @@ function parsePointElement(
     const voltage = parseFloat(el.getAttribute(voltageAttr) ?? '');
     if (!Number.isFinite(current) || !Number.isFinite(voltage)) return null;
     return { voltage, current };
+}
+
+function isLineStyle(str: string | null): boolean {
+    if (str === 'solid' || str === 'dashed') return true;
+    return false;
+}
+
+function parseStyle(el: Element): TVahStyle {
+    const colorRaw = el.getAttribute('vwColor');
+    const color = colorRaw && colorRaw.trim() !== '' ? colorRaw.trim() : null;
+
+    const lineWidthRaw = el.getAttribute('vwLineWidth');
+    let lineWidth: number | null = null;
+    if (lineWidthRaw) {
+        const n = parseFloat(lineWidthRaw);
+        if (Number.isFinite(n)) lineWidth = n;
+    }
+
+    const lineStyleRaw = el.getAttribute('vwLineStyle');
+    const lineStyle = (isLineStyle(lineStyleRaw) ? lineStyleRaw : null) as TLineStyle | null;
+
+    return { color, lineWidth, lineStyle };
 }
 
 /**
@@ -79,6 +102,8 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
             const tableNameEl = coll.querySelector('TableName_1');
             const tableName = getAttr(tableNameEl, 'Value');
 
+            const style = parseStyle(coll);
+
             const points: Array<{ voltage: number; current: number }> = [];
             const pointEls = Array.from(coll.children)
                 .filter(el => /^Point_\d+$/.test(el.tagName))
@@ -89,7 +114,7 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
                 if (p) points.push(p);
             }
 
-            data.push({ tableName, points });
+            data.push({ tableName, points, style });
         }
     }
 
