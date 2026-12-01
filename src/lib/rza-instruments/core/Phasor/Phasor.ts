@@ -166,10 +166,8 @@ export class Phasor extends Drawer implements IDrawerSubclass {
         });
 
         super.on('mousemove', (e) => {
-            const { x, y } = e;
-
             this.setDynamicFrame({
-                cursor: { x, y }
+                cursor: e.position
             });
 
             this.#phasorHandlers.drag();
