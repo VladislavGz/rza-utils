@@ -32,8 +32,14 @@ export abstract class Drawer {
         mousemove: (e: MouseEvent) => {
             this.#eventEmitter.mousemove.forEach(callback => callback({
                 eventName: 'mousemove',
-                x: e.offsetX,
-                y: e.offsetY,
+                position: {
+                    x: e.offsetX,
+                    y: e.offsetY
+                },
+                movement: {
+                    x: e.movementX,
+                    y: e.movementY
+                },
                 button: getMouseButton(e)
             }));
         },
@@ -41,8 +47,14 @@ export abstract class Drawer {
         mouseup: (e: MouseEvent) => {
             this.#eventEmitter.mouseup.forEach(callback => callback({
                 eventName: 'mouseup',
-                x: e.offsetX,
-                y: e.offsetY,
+                position: {
+                    x: e.offsetX,
+                    y: e.offsetY
+                },
+                movement: {
+                    x: e.movementX,
+                    y: e.movementY
+                },
                 button: getMouseButton(e)
             }));
         },
@@ -50,8 +62,14 @@ export abstract class Drawer {
         mousedown: (e: MouseEvent) => {
             this.#eventEmitter.mousedown.forEach(callback => callback({
                 eventName: 'mousedown',
-                x: e.offsetX,
-                y: e.offsetY,
+                position: {
+                    x: e.offsetX,
+                    y: e.offsetY
+                },
+                movement: {
+                    x: e.movementX,
+                    y: e.movementY
+                },
                 button: getMouseButton(e)
             }));
         },
@@ -59,8 +77,14 @@ export abstract class Drawer {
         mouseenter: (e: MouseEvent) => {
             this.#eventEmitter.mouseenter.forEach(callback => callback({
                 eventName: 'mouseenter',
-                x: e.offsetX,
-                y: e.offsetY,
+                position: {
+                    x: e.offsetX,
+                    y: e.offsetY
+                },
+                movement: {
+                    x: e.movementX,
+                    y: e.movementY
+                },
                 button: getMouseButton(e)
             }));
         },
@@ -68,8 +92,14 @@ export abstract class Drawer {
         mouseleave: (e: MouseEvent) => {
             this.#eventEmitter.mouseleave.forEach(callback => callback({
                 eventName: 'mouseleave',
-                x: e.offsetX,
-                y: e.offsetY,
+                position: {
+                    x: e.offsetX,
+                    y: e.offsetY
+                },
+                movement: {
+                    x: e.movementX,
+                    y: e.movementY
+                },
                 button: getMouseButton(e)
             }));
         },
