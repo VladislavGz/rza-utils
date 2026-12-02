@@ -1,5 +1,7 @@
 import type { TVahTable } from "#lib/rza-instruments/vah-viewer/types.ts";
+import type { TColorMode } from "#lib/types/types.ts";
 import type { TCtxPoint } from "../Drawer/types"
+import type { TLineStyle } from "../Phasor/types";
 
 /**
  * Масштаб графика ВАХ
@@ -89,6 +91,16 @@ export type TVahSettings = {
      * Постоянная масштабирования
      */
     scaleConst: number;
+
+    defaultVahStyle: {
+        colors: string[];
+        lineWidth: number;
+        lineStyle: TLineStyle;
+    };
+
+    lineDash: Record<TLineStyle, number[]>;
+
+    style: Record<TColorMode, TVahGraphicStyle>;
 }
 
 export interface IVahScaleEvent {
