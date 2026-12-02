@@ -91,6 +91,11 @@
 								if (viewedVahFile.content.status !== 'success') return;
 								viewedVahFile.content.viewPosition.scale = scale;
 							}}
+							onMove={({ movement }) => {
+                                if (viewedVahFile.content.status !== 'success') return;
+                                viewedVahFile.content.viewPosition.origin.x += movement.x;
+                                viewedVahFile.content.viewPosition.origin.y += movement.y;
+                            }}
 						/>
 					{:else}
 						<ErrorComponent
