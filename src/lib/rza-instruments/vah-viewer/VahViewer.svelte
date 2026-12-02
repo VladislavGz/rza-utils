@@ -29,8 +29,6 @@
 		return null;
 	});
 
-	$inspect(vvState.files);
-
 	const handleInput = (files: FileList) => {
 		const vahFiles: TVahFile[] = Array.from(files).map((file) => {
 			const vahFile = $state<TVahFile>({
