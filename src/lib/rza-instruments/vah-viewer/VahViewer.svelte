@@ -85,7 +85,13 @@
 					{#if viewedVahFile.content.status === 'loading'}
 						<Loader />
 					{:else if viewedVahFile.content.status === 'success'}
-						<VahComponent content={viewedVahFile.content} />
+						<VahComponent
+							content={viewedVahFile.content}
+							onScale={({ scale }) => {
+								if (viewedVahFile.content.status !== 'success') return;
+								viewedVahFile.content.viewPosition.scale = scale;
+							}}
+						/>
 					{:else}
 						<ErrorComponent
 							message={viewedVahFile.content.message}
