@@ -1,9 +1,23 @@
 import type { TDrawerEventHandler, TDrawerEventName, TGraphicLayer, TMouseButton } from "./types";
 
-function getMouseButton({ button, buttons }: MouseEvent): TMouseButton {
-    if (button === 0) return 'L';
-    if (button === 1 && buttons === 4) return 'C';
-    if (button === 2 && buttons === 2) return 'R';
+function getMouseButton({ type, button, buttons }: MouseEvent): TMouseButton {
+    switch (type) {
+        case 'mousedown':
+        case 'mouseup':
+        case 'click':
+        case 'dblclick':
+        case 'auxclick':
+        case 'contextmenu': {
+            if (button === 0) return 'L';
+            if (button === 1) return 'C';
+            if (button === 2) return 'R';
+            return null;
+        }
+    }
+
+    if ((buttons & 1) === 1) return 'L';
+    if ((buttons & 4) === 4) return 'C';
+    if ((buttons & 2) === 2) return 'R';
     return null;
 }
 
