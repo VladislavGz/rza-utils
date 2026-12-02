@@ -71,6 +71,17 @@ export type TVahDynamicFrame = {
 }
 
 /**
+ * Стиль графика ВАХ
+ */
+export type TVahGraphicStyle = {
+    fontSize: number;
+    fontFamily: string;
+    fontColor: string;
+    gridColor: string;
+    cursorColor: string;
+}
+
+/**
  * Объект настроект графика ВАХ
  */
 export type TVahSettings = {
