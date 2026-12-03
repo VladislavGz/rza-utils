@@ -87,14 +87,9 @@
 					{:else if viewedVahFile.content.status === 'success'}
 						<VahComponent
 							content={viewedVahFile.content}
-							onScale={({ scale }) => {
-								if (viewedVahFile.content.status !== 'success') return;
-								viewedVahFile.content.viewPosition.scale = scale;
-							}}
-							onMove={({ movement }) => {
+                            onChangeViewPos={(vp) => {
                                 if (viewedVahFile.content.status !== 'success') return;
-                                viewedVahFile.content.viewPosition.origin.x += movement.x;
-                                viewedVahFile.content.viewPosition.origin.y += movement.y;
+                                viewedVahFile.content.viewPosition = vp;
                             }}
 						/>
 					{:else}
