@@ -79,8 +79,11 @@ export type TVahGraphicStyle = {
     fontSize: number;
     fontFamily: string;
     fontColor: string;
+    bgColor: string;
     gridColor: string;
     cursorColor: string;
+    axisColor: string; //цвет осей
+    markerColor: string; //цвет указателей
 }
 
 /**
