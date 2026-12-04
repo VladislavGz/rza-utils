@@ -138,8 +138,8 @@ export async function parseVahContent(file: File): Promise<TVahContent> {
                     voltageScale: 1
                 },
                 origin: {
-                    x: 0,
-                    y: 0
+                    x: 100,
+                    y: -50
                 }
             },
             viewSettings: {
