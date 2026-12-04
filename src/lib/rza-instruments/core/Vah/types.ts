@@ -95,6 +95,14 @@ export type TVahSettings = {
      */
     scaleConst: number;
 
+    /**
+     * Размер областей для шкалы, px
+     */
+    scalesSize: {
+        x: number; //для оси X
+        y: number; //для оси Y
+    }
+
     defaultVahStyle: {
         colors: string[];
         lineWidth: number;
