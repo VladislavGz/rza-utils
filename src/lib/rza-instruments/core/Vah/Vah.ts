@@ -1,19 +1,232 @@
+import type { TVahPoint } from "#lib/rza-instruments/vah-viewer/types.ts";
 import type { TColorMode } from "#lib/types/types.ts";
 import { Drawer } from "../Drawer/Drawer";
-import type { IDrawerSubclass } from "../Drawer/types";
+import type { IDrawerSubclass, TCtxPoint } from "../Drawer/types";
+import type { TLineStyle } from "../Phasor/types";
+import type { IVahMoveEvent, IVahScaleEvent, TVahDynamicFrame, TVahEventHandler, TVahEventName, TVahScale, TVahSettings, TVahStaticFrame } from "./types";
 
 
 
 export class Vah extends Drawer implements IDrawerSubclass {
+    static settings: TVahSettings = {
+        scaleConst: 1.2,
+
+        scalesSize: {
+            x: 50,
+            y: 100
+        },
+
+        defaultVahStyle: {
+            colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff'],
+            lineWidth: 2,
+            lineStyle: 'solid'
+        },
+
+        lineDash: {
+            dashed: [4, 4],
+            solid: []
+        },
+
+        style: {
+            dark: {
+                fontSize: 14,
+                fontFamily: 'monospace',
+                fontColor: '#eeeeee',
+                cursorColor: '#5E6847',
+                bgColor: '#111111',
+                gridColor: '#333333',
+                axisColor: '#555555',
+                markerColor: '#1A2530'
+            },
+
+            light: {
+                fontSize: 14,
+                fontFamily: 'monospace',
+                fontColor: '#000000',
+                cursorColor: '#333333',
+                bgColor: '#ffffff',
+                gridColor: '#aaaaaa',
+                axisColor: '#555555',
+                markerColor: '#DDE7F1'
+            }
+        },
+    }
+
+    /**
+     * Метод преобразует точку, заданную в пространстве ток-напряжение в точку контекстных координат
+     * с учетом мосштаба и смещения.
+     */
+    static vahToCtx({
+        vahPoint,
+        scale,
+        origin = { x: 0, y: 0 },
+        baseVoltageCtx = 0
+    }: {
+        vahPoint: TVahPoint;
+        scale: TVahScale;
+        origin?: TCtxPoint;
+        baseVoltageCtx?: number;
+    }): TCtxPoint {
+        return {
+            x: vahPoint.current / scale.currentScale + origin.x,
+            y: -vahPoint.voltage / scale.voltageScale + origin.y + baseVoltageCtx
+        }
+    }
+
+    /**
+     * Метод преобразует точку, заданную в контекстных координатах в точку пространства ток-напряжение
+     * с учетом мосштаба и смещения.
+     */
+    static ctxToVah({
+        ctxPoint,
+        scale,
+        origin = { x: 0, y: 0 },
+        baseVoltageCtx = 0
+    }: {
+        ctxPoint: TCtxPoint;
+        scale: TVahScale;
+        origin?: TCtxPoint;
+        baseVoltageCtx?: number;
+    }): TVahPoint {
+        return {
+            current: (ctxPoint.x - origin.x) * scale.currentScale,
+            voltage: -(ctxPoint.y - origin.y - baseVoltageCtx) * scale.voltageScale
+        }
+    }
+
+    #standartColorCounter: number = -1;
+
+    #vahEventHandlers = {
+        scale: (event: IVahScaleEvent) => {
+            this.#vahEventEmitter.scale.forEach(callback => callback(event));
+        },
+
+        move: (event: IVahMoveEvent) => {
+            this.#vahEventEmitter.move.forEach(callback => callback(event));
+        }
+    }
+
+    #vahEventEmitter: Record<TVahEventName, Array<TVahEventHandler>>;
 
     #colorMode: TColorMode = 'dark';
+
+    /**
+     * Текущий статический кадр
+     */
+    #currentStaticFrame: TVahStaticFrame = {
+        data: [],
+        viewPosition: {
+            scale: {
+                currentScale: 0.01,
+                voltageScale: 1
+            },
+            origin: {
+                x: 0,
+                y: 0
+            }
+        },
+        viewSettings: {
+            showPoints: true,
+            useSmoothing: true
+        }
+    }
+
+    /**
+     * Текущий динамический кадр
+     */
+    #currentDynamicFrame: TVahDynamicFrame = {
+        cursor: null
+    }
+
+    /**
+     * Безовое смещение по вертикали
+     */
+    #baseVoltageCtx: number = 0;
 
     constructor(container: HTMLDivElement, staticCnv: HTMLCanvasElement, dynamicCnv: HTMLCanvasElement) {
         super(container, staticCnv, dynamicCnv);
 
         super.on('resize', () => {
+            this.#baseVoltageCtx = this.staticLayer.cnv.height;
             this.rerender();
         });
+
+        super.on('mousemove', (e) => {
+            const { cnv } = this.dynamicLayer;
+            const { scalesSize } = Vah.settings;
+
+            if (e.position.x < scalesSize.y || e.position.y > cnv.height - scalesSize.x) {
+                this.setDynamicFrame({
+                    cursor: null
+                });
+
+                return;
+            }
+
+            this.setDynamicFrame({
+                cursor: e.position
+            });
+
+            if (e.button === 'C' || e.button === 'L') {
+                this.#vahEventHandlers.move({
+                    eventName: 'move',
+                    movement: e.movement
+                })
+            }
+        });
+
+        super.on('mouseleave', () => {
+            this.setDynamicFrame({
+                cursor: null
+            });
+        });
+
+        super.on('wheel', (e) => {
+            const { sign, modKeys } = e;
+            const k = sign < 0 ? 1 / Vah.settings.scaleConst : Vah.settings.scaleConst;
+            let { currentScale, voltageScale } = this.#currentStaticFrame.viewPosition.scale;
+
+            if (modKeys.shiftKey) {
+                //масштаб по току
+                currentScale *= k;
+            } else if (modKeys.ctrlKey) {
+                //масштаб по напряжению
+                voltageScale *= k;
+            } else {
+                //масштаб по обеим осям
+                currentScale *= k;
+                voltageScale *= k;
+            }
+
+            this.#vahEventHandlers.scale({
+                eventName: 'scale',
+                scale: {
+                    currentScale,
+                    voltageScale
+                },
+                cursor: this.#currentDynamicFrame.cursor
+            })
+        });
+
+        this.#vahEventEmitter = {
+            scale: [],
+            move: []
+        }
+    }
+
+    #getStandartColor(): string {
+        const colors = Vah.settings.defaultVahStyle.colors;
+
+        this.#standartColorCounter++;
+        if (this.#standartColorCounter >= colors.length) {
+            this.#standartColorCounter = 0;
+        }
+
+        return colors[this.#standartColorCounter];
+    }
+
+    #resetStandartColorCounter() {
+        this.#standartColorCounter = -1;
     }
 
     #calcStatic() {
@@ -24,15 +237,158 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
     }
 
-    #drawStatic() {
+    #drawScales() {
+        const { cnv, ctx } = this.staticLayer;
+        const { scalesSize } = Vah.settings;
+        const style = Vah.settings.style[this.#colorMode];
 
+        ctx.fillStyle = style.bgColor;
+        ctx.fillRect(0, 0, scalesSize.y, cnv.height);
+        ctx.fillRect(0, cnv.height - scalesSize.x, cnv.width, scalesSize.x);
+
+        ctx.strokeStyle = style.gridColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(scalesSize.y + 0.5, 0);
+        ctx.lineTo(scalesSize.y + 0.5, cnv.height - scalesSize.x + 0.5);
+        ctx.lineTo(cnv.width, cnv.height - scalesSize.x + 0.5);
+        ctx.stroke();
+    }
+
+    #drawGrid() {
+        const { cnv, ctx } = this.staticLayer;
+        const style = Vah.settings.style[this.#colorMode];
+
+        //отрисовка осей
+        const axis = this.vahToCtx({ current: 0, voltage: 0 });
+
+        ctx.strokeStyle = style.axisColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, axis.y + 0.5);
+        ctx.lineTo(cnv.width, axis.y + 0.5);
+        ctx.moveTo(axis.x + 0.5, 0);
+        ctx.lineTo(axis.x + 0.5, cnv.height);
+        ctx.stroke();
+    }
+
+    #drawStatic() {
+        this.#drawGrid();
+
+        const { ctx } = this.staticLayer;
+        const defaultVahStyle = Vah.settings.defaultVahStyle;
+
+        this.#currentStaticFrame.data.forEach(vahTable => {
+            const pts = vahTable.points.map(vahPoint => this.vahToCtx(vahPoint));
+
+            const lineStyle: TLineStyle = vahTable.style.lineStyle || defaultVahStyle.lineStyle;
+            const lineWidth: number = vahTable.style.lineWidth || defaultVahStyle.lineWidth;
+            const color: string = vahTable.style.color || this.#getStandartColor();
+
+            ctx.lineWidth = lineWidth;
+            ctx.setLineDash(Vah.settings.lineDash[lineStyle])
+            ctx.strokeStyle = color;
+
+            if (pts.length >= 2) {
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                if (this.#currentStaticFrame.viewSettings.useSmoothing) {
+                    if (pts.length === 2) {
+                        // две точки — прямая
+                        ctx.lineTo(pts[1].x, pts[1].y);
+                    } else {
+                        // квадратичные кривые через средние точки
+                        for (let i = 1; i < pts.length - 1; i++) {
+                            const xc = (pts[i].x + pts[i + 1].x) / 2;
+                            const yc = (pts[i].y + pts[i + 1].y) / 2;
+                            ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+                        }
+                        // последний сегмент — до конечной точки
+                        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+                    }
+                } else {
+                    for (let i = 0; i < pts.length; i++) {
+                        ctx.lineTo(pts[i].x, pts[i].y);
+                    }
+                }
+                ctx.stroke();
+            }
+
+            //Отрисовка точек
+            const crossSize = 4;
+            if (this.#currentStaticFrame.viewSettings.showPoints) {
+                ctx.beginPath();
+                pts.forEach(({ x, y }) => {
+                    ctx.moveTo(x - crossSize, y - crossSize);
+                    ctx.lineTo(x + crossSize, y + crossSize);
+                    ctx.moveTo(x + crossSize, y - crossSize);
+                    ctx.lineTo(x - crossSize, y + crossSize);
+                })
+                ctx.stroke();
+            }
+        });
+
+        this.#drawScales();
     }
 
     #drawDynamic() {
+        const cursor = this.#currentDynamicFrame.cursor;
+        if (!cursor) return;
 
+        const { cnv, ctx } = this.dynamicLayer;
+        const { scalesSize } = Vah.settings;
+        const style = Vah.settings.style[this.#colorMode];
+
+        //сетка курсора
+        ctx.strokeStyle = style.cursorColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(scalesSize.y, cursor.y + 0.5);
+        ctx.lineTo(cnv.width, cursor.y + 0.5);
+        ctx.moveTo(cursor.x + 0.5, 0);
+        ctx.lineTo(cursor.x + 0.5, cnv.height - scalesSize.x);
+        ctx.stroke();
+
+        //текст указателей
+        const { current, voltage } = this.ctxToVah(cursor);
+        const xText = `${current.toFixed(2)} A`;
+        const yText = `${voltage.toFixed(2)} B`;
+        const xTextLen = xText.length * 8 + 20;
+        const yTextLen = yText.length * 8 + 12;
+        const xTextGap = 25;
+        const yTextGap = 12;
+        const textH = style.fontSize + 12;
+
+        //указатели
+        ctx.fillStyle = style.markerColor;
+        ctx.fillRect(cursor.x - 0.5 * xTextLen, cnv.height - scalesSize.x + xTextGap - 0.25 * textH, xTextLen, textH);
+        ctx.fillRect(scalesSize.y - yTextGap + 6, cursor.y - 0.5 * textH, -yTextLen, textH);
+
+        //подписи указателей
+        ctx.fillStyle = style.fontColor;
+        ctx.font = `${style.fontSize}px ${style.fontFamily}`;
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(xText, cursor.x, cnv.height - scalesSize.x + xTextGap);
+
+        ctx.textAlign = "end";
+        ctx.textBaseline = 'middle';
+        ctx.fillText(yText, scalesSize.y - yTextGap, cursor.y);
     }
 
     destroy() {
+        this.#currentStaticFrame.data = [];
+
+        this.#currentDynamicFrame = {
+            cursor: null
+        }
+
+        this.#vahEventEmitter = {
+            scale: [],
+            move: []
+        }
+
         super.destroy();
     }
 
@@ -56,6 +412,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
     rerenderStatic() {
         this.clearStatic();
+        this.#resetStandartColorCounter();
         this.renderStatic();
     }
 
@@ -74,5 +431,39 @@ export class Vah extends Drawer implements IDrawerSubclass {
         this.rerender();
     }
 
+    setStaticFrame(frame: TVahStaticFrame) {
+        this.#currentStaticFrame = frame;
+        this.rerenderStatic();
+    }
 
+    setDynamicFrame(frame: TVahDynamicFrame) {
+        this.#currentDynamicFrame = frame;
+        this.rerenderDynamic();
+    }
+
+    onVah<E extends TVahEventName>(eventName: E, callback: TVahEventHandler<E>) {
+        (this.#vahEventEmitter[eventName] as Array<TVahEventHandler<E>>).push(callback);
+    }
+
+    vahToCtx(vahPoint: TVahPoint): TCtxPoint {
+        return Vah.vahToCtx({
+            vahPoint,
+            scale: this.#currentStaticFrame.viewPosition.scale,
+            origin: this.#currentStaticFrame.viewPosition.origin,
+            baseVoltageCtx: this.#baseVoltageCtx
+        });
+    }
+
+    ctxToVah(ctxPoint: TCtxPoint): TVahPoint {
+        return Vah.ctxToVah({
+            ctxPoint,
+            scale: this.#currentStaticFrame.viewPosition.scale,
+            origin: this.#currentStaticFrame.viewPosition.origin,
+            baseVoltageCtx: this.#baseVoltageCtx
+        });
+    }
+
+    getBaseVoltageCtx() {
+        return this.#baseVoltageCtx;
+    }
 }
