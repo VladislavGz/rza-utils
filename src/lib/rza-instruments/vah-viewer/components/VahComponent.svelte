@@ -4,12 +4,15 @@
 	import { themeState } from '#lib/services/themeService.svelte.ts';
 	import { Vah } from '#lib/rza-instruments/core/Vah/Vah.ts';
 	import type { TVahContentSuccess } from '../types';
+	import type { TVahViewPosition } from '#lib/rza-instruments/core/Vah/types.ts';
+	import type { TCtxPoint } from '#lib/rza-instruments/core/Drawer/types.ts';
 
 	type TVahComponentProps = {
 		content: TVahContentSuccess;
+		onChangeViewPos: (e: TVahViewPosition) => void;
 	};
 
-	const { content }: TVahComponentProps = $props();
+	const { content, onChangeViewPos }: TVahComponentProps = $props();
 
 	let err = $state.raw<Error | null>(null);
 
@@ -19,16 +22,49 @@
 		try {
 			const vah = new Vah(container, staticLayer, dynamicLayer);
 
+			vah.onVah('scale', (e) => {
+				const { scale, cursor: m } = e;
+				if (!m) return;
+
+				const dsc =
+					(scale.currentScale - content.viewPosition.scale.currentScale) / scale.currentScale;
+				const dsv =
+					(scale.voltageScale - content.viewPosition.scale.voltageScale) / scale.voltageScale;
+
+				const dx = (m.x - content.viewPosition.origin.x) * dsc;
+				const dy = (m.y - content.viewPosition.origin.y - vah.getBaseVoltageCtx()) * dsv;
+
+				onChangeViewPos({
+					scale,
+					origin: {
+						x: content.viewPosition.origin.x + dx,
+						y: content.viewPosition.origin.y + dy
+					}
+				});
+			});
+
+			vah.onVah('move', (e) => {
+				const newOrigin: TCtxPoint = {
+					x: content.viewPosition.origin.x + e.movement.x,
+					y: content.viewPosition.origin.y + e.movement.y
+				};
+
+				onChangeViewPos({
+					...content.viewPosition,
+					origin: newOrigin
+				});
+			});
+
 			$effect(() => {
 				vah.setColorMode(themeState.currentColorMode);
 			});
 
 			$effect(() => {
-				// vah.setStaticFrame();
-			});
-
-			$effect(() => {
-				// vah.setDynamicFrame({ controlDistance });
+				vah.setStaticFrame({
+					data: content.content.data,
+					viewPosition: content.viewPosition,
+					viewSettings: content.viewSettings
+				});
 			});
 
 			return () => vah.destroy();
