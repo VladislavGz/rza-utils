@@ -14,7 +14,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
         scaleConst: 1.2,
 
         axisScales: {
-            minPxStep: 40,
+            minPxStep: 50,
             steps: [1, 2, 5]
         },
 
