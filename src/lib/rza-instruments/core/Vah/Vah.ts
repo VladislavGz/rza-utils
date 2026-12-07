@@ -1,8 +1,10 @@
 import type { TVahPoint } from "#lib/rza-instruments/vah-viewer/types.ts";
 import type { TColorMode } from "#lib/types/types.ts";
+import type { TAxisScaleData } from "../coreTypes";
 import { Drawer } from "../Drawer/Drawer";
 import type { IDrawerSubclass, TCtxPoint } from "../Drawer/types";
 import type { TLineStyle } from "../Phasor/types";
+import { getAxisScaleData } from "../utils/getAxisScaleData";
 import type { IVahMoveEvent, IVahScaleEvent, TVahDynamicFrame, TVahEventHandler, TVahEventName, TVahScale, TVahSettings, TVahStaticFrame } from "./types";
 
 
@@ -260,7 +262,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
         ctx.stroke();
     }
 
-    #drawGrid() {
+    #drawGrid(xScaleData: TAxisScaleData, yScaleData: TAxisScaleData) {
         const { cnv, ctx } = this.staticLayer;
         const style = Vah.settings.style[this.#colorMode];
 
@@ -275,13 +277,53 @@ export class Vah extends Drawer implements IDrawerSubclass {
         ctx.moveTo(axis.x + 0.5, 0);
         ctx.lineTo(axis.x + 0.5, cnv.height);
         ctx.stroke();
+
+        //отрисовка сетки
+        ctx.strokeStyle = style.gridColor;
+        let px = xScaleData.startPx;
+        ctx.beginPath();
+        while (px < cnv.width) {
+            ctx.moveTo(px, 0);
+            ctx.lineTo(px, cnv.height);
+            px += xScaleData.stepPx;
+        }
+        ctx.stroke();
+
+        px = this.#baseVoltageCtx - yScaleData.startPx;
+        ctx.beginPath();
+        while (px > 0) {
+            ctx.moveTo(0, px);
+            ctx.lineTo(cnv.width, px);
+            px -= xScaleData.stepPx;
+        }
+        ctx.stroke();
     }
 
     #drawStatic() {
-        this.#drawGrid();
-
-        const { ctx } = this.staticLayer;
+        const { cnv, ctx } = this.staticLayer;
         const defaultVahStyle = Vah.settings.defaultVahStyle;
+        const { minPxStep, steps } = Vah.settings.axisScales;
+
+        const from = this.ctxToVah({ x: 0, y: cnv.height });
+        const to = this.ctxToVah({ x: cnv.width, y: 0 });
+
+        const xScaleData = getAxisScaleData({
+            fromValue: from.current,
+            toValue: to.current,
+            pxWidth: cnv.width,
+            minPxStep,
+            steps
+        });
+
+        const yScaleData = getAxisScaleData({
+            fromValue: from.voltage,
+            toValue: to.voltage,
+            pxWidth: cnv.height,
+            minPxStep,
+            steps
+        });
+
+        this.#drawGrid(xScaleData, yScaleData);
 
         this.#currentStaticFrame.data.forEach(vahTable => {
             const pts = vahTable.points.map(vahPoint => this.vahToCtx(vahPoint));
