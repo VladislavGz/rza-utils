@@ -11,6 +11,11 @@ export class Vah extends Drawer implements IDrawerSubclass {
     static settings: TVahSettings = {
         scaleConst: 1.2,
 
+        axisScales: {
+            minPxStep: 40,
+            steps: [1, 2, 5]
+        },
+
         scalesSize: {
             x: 50,
             y: 100
