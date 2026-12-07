@@ -244,7 +244,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
     }
 
-    #drawScales() {
+    #drawScales(xScaleData: TAxisScaleData, yScaleData: TAxisScaleData) {
         const { cnv, ctx } = this.staticLayer;
         const { scalesSize } = Vah.settings;
         const style = Vah.settings.style[this.#colorMode];
@@ -260,6 +260,31 @@ export class Vah extends Drawer implements IDrawerSubclass {
         ctx.lineTo(scalesSize.y + 0.5, cnv.height - scalesSize.x + 0.5);
         ctx.lineTo(cnv.width, cnv.height - scalesSize.x + 0.5);
         ctx.stroke();
+
+        //отрисовка подписей
+        ctx.fillStyle = style.fontColor;
+        ctx.font = `${style.fontSize}px ${style.fontFamily}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        let px = xScaleData.startPx;
+        let value = xScaleData.startValue;
+        let pos = cnv.height - scalesSize.x + 25;
+        while (px < cnv.width) {
+            if (px > scalesSize.y) ctx.fillText(`${value}`, px, pos);
+            px += xScaleData.stepPx;
+            value += xScaleData.stepValue;
+        }
+
+        ctx.textAlign = "end";
+        ctx.textBaseline = 'middle';
+        px = this.#baseVoltageCtx - yScaleData.startPx;
+        value = yScaleData.startValue;
+        pos = scalesSize.y - 12;
+        while (px >= 0) {
+            if (px < this.#baseVoltageCtx - scalesSize.x) ctx.fillText(`${value}`, pos, px);
+            px -= yScaleData.stepPx;
+            value += yScaleData.stepValue;
+        }
     }
 
     #drawGrid(xScaleData: TAxisScaleData, yScaleData: TAxisScaleData) {
@@ -375,7 +400,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
             }
         });
 
-        this.#drawScales();
+        this.#drawScales(xScaleData, yScaleData);
     }
 
     #drawDynamic() {
