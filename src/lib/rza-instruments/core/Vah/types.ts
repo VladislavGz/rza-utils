@@ -96,6 +96,14 @@ export type TVahSettings = {
     scaleConst: number;
 
     /**
+     * Настройки масштабирования осей
+     */
+    axisScales: {
+        minPxStep: number;
+        steps: number[]
+    }
+
+    /**
      * Размер областей для шкалы, px
      */
     scalesSize: {
