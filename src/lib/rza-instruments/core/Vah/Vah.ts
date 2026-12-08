@@ -276,8 +276,9 @@ export class Vah extends Drawer implements IDrawerSubclass {
         let px = xScaleData.startPx;
         let value = xScaleData.startValue;
         let pos = cnv.height - scalesSize.x + 25;
+        let fixed = xScaleData.stepValue < 1 ? xScaleData.stepValue < 0.1 ? 2 : 1 : 0;
         while (px < cnv.width) {
-            if (px > scalesSize.y) ctx.fillText(`${value}`, px, pos);
+            if (px > scalesSize.y) ctx.fillText(`${Math.abs(value) < 1E-15 ? 0 : value.toFixed(fixed)}`, px, pos);
             px += xScaleData.stepPx;
             value += xScaleData.stepValue;
         }
@@ -287,8 +288,9 @@ export class Vah extends Drawer implements IDrawerSubclass {
         px = this.#baseVoltageCtx - yScaleData.startPx;
         value = yScaleData.startValue;
         pos = scalesSize.y - 12;
+        fixed = yScaleData.stepValue < 1 ? yScaleData.stepValue < 0.1 ? 2 : 1 : 0;
         while (px >= 0) {
-            if (px < this.#baseVoltageCtx - scalesSize.x) ctx.fillText(`${value}`, pos, px);
+            if (px < this.#baseVoltageCtx - scalesSize.x) ctx.fillText(`${Math.abs(value) < 1E-15 ? 0 : value.toFixed(fixed)}`, pos, px);
             px -= yScaleData.stepPx;
             value += yScaleData.stepValue;
         }
