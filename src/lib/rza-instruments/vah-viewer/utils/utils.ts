@@ -1,5 +1,5 @@
 import type { TLineStyle } from "#lib/rza-instruments/core/Phasor/types.ts";
-import type { TVahContent, TVahFileInfo, TVahStyle, TVahTable } from "../types";
+import type { TVahContent, TVahFileInfo, TVahPoint, TVahStyle, TVahTable } from "../types";
 
 function getAttr(el: Element | null | undefined, name: string): string {
     return el?.getAttribute(name) ?? '';
@@ -26,7 +26,7 @@ function parsePointElement(
     el: Element,
     currentAttr: string,
     voltageAttr: string,
-): { voltage: number; current: number } | null {
+): TVahPoint | null {
     const current = parseFloat(el.getAttribute(currentAttr) ?? '');
     const voltage = parseFloat(el.getAttribute(voltageAttr) ?? '');
     if (!Number.isFinite(current) || !Number.isFinite(voltage)) return null;
