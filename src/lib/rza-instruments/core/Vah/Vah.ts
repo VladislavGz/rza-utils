@@ -180,8 +180,9 @@ export class Vah extends Drawer implements IDrawerSubclass {
             if (e.button === 'C' || e.button === 'L') {
                 this.#vahEventHandlers.move({
                     eventName: 'move',
-                    movement: e.movement
-                })
+                    movement: e.movement,
+                    oldVp: this.getVp()
+                });
             }
         });
 
@@ -193,27 +194,33 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
         super.on('wheel', (e) => {
             const { sign, modKeys } = e;
-            const k = sign < 0 ? 1 / Vah.settings.scaleConst : Vah.settings.scaleConst;
-            let { currentScale, voltageScale } = this.#currentStaticFrame.viewPosition.scale;
+            const { scaleConst, scaleLimits } = Vah.settings;
+            const k = sign < 0 ? 1 / scaleConst : scaleConst;
+            const vp = this.getVp();
+            const { currentScale: oldCurrentScale, voltageScale: oldVoltageScale } = vp.scale;
+            let newCurrentScale, newVoltageScale;
 
             if (modKeys.shiftKey) {
                 //масштаб по току
-                currentScale *= k;
+                newCurrentScale = Math.min(Math.max(oldCurrentScale * k, scaleLimits.minCurrentScale), scaleLimits.maxCurrentScale);
+                newVoltageScale = oldVoltageScale;
             } else if (modKeys.ctrlKey) {
                 //масштаб по напряжению
-                voltageScale *= k;
+                newVoltageScale = Math.min(Math.max(oldVoltageScale * k, scaleLimits.minVoltageScale), scaleLimits.maxVoltageScale);
+                newCurrentScale = oldCurrentScale;
             } else {
                 //масштаб по обеим осям
-                currentScale *= k;
-                voltageScale *= k;
+                newCurrentScale = Math.min(Math.max(oldCurrentScale * k, scaleLimits.minCurrentScale), scaleLimits.maxCurrentScale);
+                newVoltageScale = Math.min(Math.max(oldVoltageScale * k, scaleLimits.minVoltageScale), scaleLimits.maxVoltageScale);
             }
 
             this.#vahEventHandlers.scale({
                 eventName: 'scale',
-                scale: {
-                    currentScale,
-                    voltageScale
+                newScale: {
+                    currentScale: newCurrentScale,
+                    voltageScale: newVoltageScale
                 },
+                oldVp: vp,
                 cursor: this.#currentDynamicFrame.cursor
             })
         });
