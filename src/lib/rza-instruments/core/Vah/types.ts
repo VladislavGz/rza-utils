@@ -134,7 +134,8 @@ export type TVahSettings = {
 
 export interface IVahScaleEvent {
     eventName: 'scale';
-    scale: TVahScale;
+    oldVp: TVahViewPosition;
+    newScale: TVahScale;
     cursor: TCtxPoint | null;
 }
 
