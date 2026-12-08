@@ -129,16 +129,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
      */
     #currentStaticFrame: TVahStaticFrame = {
         data: [],
-        viewPosition: {
-            scale: {
-                currentScale: 0.01,
-                voltageScale: 1
-            },
-            origin: {
-                x: 0,
-                y: 0
-            }
-        },
+        viewPosition: 'auto',
         viewSettings: {
             showPoints: true,
             useSmoothing: true
