@@ -30,6 +30,13 @@ export type TVahStyle = {
     lineStyle: TLineStyle | null;
 }
 
+/**
+ * Границы таблицы по оси
+ */
+export type TVahTableRange = {
+    min: number;
+    max: number;
+}
 
 /**
  * Таблица ВАХ
