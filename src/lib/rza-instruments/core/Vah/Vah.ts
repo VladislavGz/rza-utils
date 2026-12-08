@@ -298,18 +298,6 @@ export class Vah extends Drawer implements IDrawerSubclass {
         const { cnv, ctx } = this.staticLayer;
         const style = Vah.settings.style[this.#colorMode];
 
-        //отрисовка осей
-        const axis = this.vahToCtx({ current: 0, voltage: 0 });
-
-        ctx.strokeStyle = style.axisColor;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, axis.y + 0.5);
-        ctx.lineTo(cnv.width, axis.y + 0.5);
-        ctx.moveTo(axis.x + 0.5, 0);
-        ctx.lineTo(axis.x + 0.5, cnv.height);
-        ctx.stroke();
-
         //отрисовка сетки
         ctx.strokeStyle = style.gridColor;
         let px = xScaleData.startPx;
@@ -328,6 +316,18 @@ export class Vah extends Drawer implements IDrawerSubclass {
             ctx.lineTo(cnv.width, px);
             px -= yScaleData.stepPx;
         }
+        ctx.stroke();
+
+        //отрисовка осей
+        const axis = this.vahToCtx({ current: 0, voltage: 0 });
+
+        ctx.strokeStyle = style.axisColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, axis.y + 0.5);
+        ctx.lineTo(cnv.width, axis.y + 0.5);
+        ctx.moveTo(axis.x + 0.5, 0);
+        ctx.lineTo(axis.x + 0.5, cnv.height);
         ctx.stroke();
     }
 
