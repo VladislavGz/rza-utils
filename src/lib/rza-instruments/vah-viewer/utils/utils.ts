@@ -132,16 +132,7 @@ export async function parseVahContent(file: File): Promise<TVahContent> {
         return {
             status: 'success',
             content: parseVahText(text),
-            viewPosition: {
-                scale: {
-                    currentScale: 0.01,
-                    voltageScale: 1
-                },
-                origin: {
-                    x: 100,
-                    y: -50
-                }
-            },
+            viewPosition: 'auto',
             viewSettings: {
                 showPoints: true,
                 useSmoothing: true
