@@ -247,7 +247,37 @@ export class Vah extends Drawer implements IDrawerSubclass {
     }
 
     #calcStatic() {
+        if (this.#currentStaticFrame.viewPosition !== 'auto') {
+            this.#autoPos = null;
+            return;
+        }
 
+        let minVoltage = 0;
+        let maxVoltage = 100;
+        let minCurrent = 0;
+        let maxCurrent = 1;
+
+        this.#currentStaticFrame.data.forEach(({ ranges }) => {
+            if (ranges.current.min < minCurrent) minCurrent = ranges.current.min;
+            if (ranges.current.max > maxCurrent) maxCurrent = ranges.current.max;
+            if (ranges.voltage.min < minVoltage) minVoltage = ranges.voltage.min;
+            if (ranges.voltage.max > maxVoltage) maxVoltage = ranges.voltage.max;
+        });
+
+        const { cnv } = this.staticLayer;
+        const { scalesSize } = Vah.settings;
+
+        this.#autoPos = {
+            scale: {
+                currentScale: (maxCurrent - minCurrent) / (cnv.width - scalesSize.y * 2),
+                voltageScale: (maxVoltage - minVoltage) / (cnv.height - scalesSize.x * 2)
+            },
+
+            origin: {
+                x: scalesSize.y,
+                y: -scalesSize.x
+            }
+        }
     }
 
     #calcDynamic() {
