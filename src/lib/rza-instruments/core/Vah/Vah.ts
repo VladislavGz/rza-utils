@@ -148,6 +148,11 @@ export class Vah extends Drawer implements IDrawerSubclass {
      */
     #baseVoltageCtx: number = 0;
 
+    /**
+     * Автоматическая позиция просмотра
+     */
+    #autoPos: TVahViewPosition | null = null;
+
     constructor(container: HTMLDivElement, staticCnv: HTMLCanvasElement, dynamicCnv: HTMLCanvasElement) {
         super(container, staticCnv, dynamicCnv);
 
