@@ -109,12 +109,35 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
                 .filter(el => /^Point_\d+$/.test(el.tagName))
                 .sort((a, b) => extractIndex(a.tagName) - extractIndex(b.tagName));
 
-            for (const el of pointEls) {
-                const p = parsePointElement(el, 'Amper', 'Volt');
-                if (p) points.push(p);
+            /**
+             * Данные ВАХ, записанные в таблицах не меняются, поэтому диапазоны
+             * удобно определить сразу, на этапе парсинга
+             */
+            const ranges: TVahTable['ranges'] = {
+                current: {
+                    min: Infinity,
+                    max: -Infinity
+                },
+
+                voltage: {
+                    min: Infinity,
+                    max: -Infinity
+                }
             }
 
-            data.push({ tableName, points, style });
+            for (const el of pointEls) {
+                const p = parsePointElement(el, 'Amper', 'Volt');
+                if (!p) continue;
+
+                points.push(p);
+
+                if (p.current < ranges.current.min) ranges.current.min = p.current;
+                if (p.current > ranges.current.max) ranges.current.max = p.current;
+                if (p.voltage < ranges.voltage.min) ranges.voltage.min = p.voltage;
+                if (p.voltage > ranges.voltage.max) ranges.voltage.max = p.voltage;
+            }
+
+            data.push({ tableName, points, style, ranges });
         }
     }
 
