@@ -543,4 +543,9 @@ export class Vah extends Drawer implements IDrawerSubclass {
     getBaseVoltageCtx() {
         return this.#baseVoltageCtx;
     }
+
+    getVp(): TVahViewPosition {
+        if (this.#currentStaticFrame.viewPosition === 'auto') return this.#autoPos as TVahViewPosition;
+        return this.#currentStaticFrame.viewPosition;
+    }
 }
