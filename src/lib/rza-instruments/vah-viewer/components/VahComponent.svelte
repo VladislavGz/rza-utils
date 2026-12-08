@@ -23,34 +23,36 @@
 			const vah = new Vah(container, staticLayer, dynamicLayer);
 
 			vah.onVah('scale', (e) => {
-				const { scale, cursor: m } = e;
+				const { newScale, oldVp, cursor: m } = e;
 				if (!m) return;
 
 				const dsc =
-					(scale.currentScale - content.viewPosition.scale.currentScale) / scale.currentScale;
+					(newScale.currentScale - oldVp.scale.currentScale) / newScale.currentScale;
 				const dsv =
-					(scale.voltageScale - content.viewPosition.scale.voltageScale) / scale.voltageScale;
+					(newScale.voltageScale - oldVp.scale.voltageScale) / newScale.voltageScale;
 
-				const dx = (m.x - content.viewPosition.origin.x) * dsc;
-				const dy = (m.y - content.viewPosition.origin.y - vah.getBaseVoltageCtx()) * dsv;
+                const dx = (m.x - oldVp.origin.x) * dsc;
+				const dy = (m.y - oldVp.origin.y - vah.getBaseVoltageCtx()) * dsv;
 
 				onChangeViewPos({
-					scale,
+					scale: newScale,
 					origin: {
-						x: content.viewPosition.origin.x + dx,
-						y: content.viewPosition.origin.y + dy
+						x: oldVp.origin.x + dx,
+						y: oldVp.origin.y + dy
 					}
 				});
 			});
 
 			vah.onVah('move', (e) => {
+                const {oldVp, movement} = e;
+
 				const newOrigin: TCtxPoint = {
-					x: content.viewPosition.origin.x + e.movement.x,
-					y: content.viewPosition.origin.y + e.movement.y
+					x: oldVp.origin.x + movement.x,
+					y: oldVp.origin.y + movement.y
 				};
 
 				onChangeViewPos({
-					...content.viewPosition,
+					...oldVp,
 					origin: newOrigin
 				});
 			});
