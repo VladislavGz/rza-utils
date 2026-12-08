@@ -523,19 +523,21 @@ export class Vah extends Drawer implements IDrawerSubclass {
     }
 
     vahToCtx(vahPoint: TVahPoint): TCtxPoint {
+        const vp = this.getVp();
         return Vah.vahToCtx({
             vahPoint,
-            scale: this.#currentStaticFrame.viewPosition.scale,
-            origin: this.#currentStaticFrame.viewPosition.origin,
+            scale: vp.scale,
+            origin: vp.origin,
             baseVoltageCtx: this.#baseVoltageCtx
         });
     }
 
     ctxToVah(ctxPoint: TCtxPoint): TVahPoint {
+        const vp = this.getVp();
         return Vah.ctxToVah({
             ctxPoint,
-            scale: this.#currentStaticFrame.viewPosition.scale,
-            origin: this.#currentStaticFrame.viewPosition.origin,
+            scale: vp.scale,
+            origin: vp.origin,
             baseVoltageCtx: this.#baseVoltageCtx
         });
     }
