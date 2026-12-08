@@ -142,6 +142,7 @@ export interface IVahScaleEvent {
 export interface IVahMoveEvent {
     eventName: 'move';
     movement: TCtxPoint;
+    oldVp: TVahViewPosition;
 }
 
 export type TVahEventMap = {
