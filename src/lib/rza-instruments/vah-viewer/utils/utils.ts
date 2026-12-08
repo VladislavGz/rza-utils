@@ -104,7 +104,7 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
 
             const style = parseStyle(coll);
 
-            const points: Array<{ voltage: number; current: number }> = [];
+            const points: TVahPoint[] = [];
             const pointEls = Array.from(coll.children)
                 .filter(el => /^Point_\d+$/.test(el.tagName))
                 .sort((a, b) => extractIndex(a.tagName) - extractIndex(b.tagName));
