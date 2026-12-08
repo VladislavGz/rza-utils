@@ -515,11 +515,17 @@ export class Vah extends Drawer implements IDrawerSubclass {
     }
 
     renderStatic() {
+        const {cnv} = this.staticLayer;
+        if (cnv.width < 250 || cnv.height < 250) return;
+
         this.#calcStatic();
         this.#drawStatic();
     }
 
     renderDynamic() {
+        const {cnv} = this.dynamicLayer;
+        if (cnv.width < 250 || cnv.height < 250) return;
+        
         this.#calcDynamic();
         this.#drawDynamic();
     }
