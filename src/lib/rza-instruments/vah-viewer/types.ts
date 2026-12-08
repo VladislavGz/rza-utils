@@ -57,7 +57,7 @@ export type TVahContentSuccess = {
         info: TVahFileInfo;
         data: TVahTable[]
     },
-    viewPosition: TVahViewPosition;
+    viewPosition: TVahViewPosition | 'auto';
     viewSettings: TVahViewSettings;
 }
 
