@@ -45,6 +45,10 @@ export type TVahTable = {
     tableName: string;
     points: TVahPoint[];
     style: TVahStyle;
+    ranges: {
+        voltage: TVahTableRange;
+        current: TVahTableRange;
+    }
 }
 
 export type TVahContentSuccess = {
