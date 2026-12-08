@@ -5,7 +5,7 @@ import { Drawer } from "../Drawer/Drawer";
 import type { IDrawerSubclass, TCtxPoint } from "../Drawer/types";
 import type { TLineStyle } from "../Phasor/types";
 import { getAxisScaleData } from "../utils/getAxisScaleData";
-import type { IVahMoveEvent, IVahScaleEvent, TVahDynamicFrame, TVahEventHandler, TVahEventName, TVahScale, TVahSettings, TVahStaticFrame } from "./types";
+import type { IVahMoveEvent, IVahScaleEvent, TVahDynamicFrame, TVahEventHandler, TVahEventName, TVahScale, TVahSettings, TVahStaticFrame, TVahViewPosition } from "./types";
 
 
 
