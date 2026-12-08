@@ -326,7 +326,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
         while (px > 0) {
             ctx.moveTo(0, px);
             ctx.lineTo(cnv.width, px);
-            px -= xScaleData.stepPx;
+            px -= yScaleData.stepPx;
         }
         ctx.stroke();
     }
