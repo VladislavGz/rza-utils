@@ -111,6 +111,16 @@ export type TVahSettings = {
         y: number; //для оси Y
     }
 
+    /**
+     * Ограничения масштабирования осей
+     */
+    scaleLimits: {
+        maxCurrentScale: number;
+        minCurrentScale: number;
+        maxVoltageScale: number;
+        minVoltageScale: number;
+    }
+
     defaultVahStyle: {
         colors: string[];
         lineWidth: number;
