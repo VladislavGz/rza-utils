@@ -23,6 +23,13 @@ export class Vah extends Drawer implements IDrawerSubclass {
             y: 100
         },
 
+        scaleLimits: {
+            maxCurrentScale: 1,
+            minCurrentScale: 0.0005,
+            maxVoltageScale: 100,
+            minVoltageScale: 0.01
+        },
+
         defaultVahStyle: {
             colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff'],
             lineWidth: 2,
