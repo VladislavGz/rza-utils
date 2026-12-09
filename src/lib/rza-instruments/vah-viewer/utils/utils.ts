@@ -40,17 +40,17 @@ function isLineStyle(str: string | null): boolean {
 
 function parseStyle(el: Element): TVahStyle {
     const colorRaw = el.getAttribute('vwColor');
-    const color = colorRaw && colorRaw.trim() !== '' ? colorRaw.trim() : null;
+    const color = colorRaw && colorRaw.trim() !== '' ? colorRaw.trim() : defaultColorApi.getNextColor();
 
     const lineWidthRaw = el.getAttribute('vwLineWidth');
-    let lineWidth: number | null = null;
+    let lineWidth: number = 2;
     if (lineWidthRaw) {
         const n = parseFloat(lineWidthRaw);
         if (Number.isFinite(n)) lineWidth = n;
     }
 
     const lineStyleRaw = el.getAttribute('vwLineStyle');
-    const lineStyle = (isLineStyle(lineStyleRaw) ? lineStyleRaw : null) as TLineStyle | null;
+    const lineStyle = (isLineStyle(lineStyleRaw) ? lineStyleRaw : 'solid') as TLineStyle;
 
     return { color, lineWidth, lineStyle };
 }
@@ -95,6 +95,8 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
         const collections = Array.from(transCur.children)
             .filter(el => /^Collection__\d+$/.test(el.tagName))
             .sort((a, b) => extractIndex(a.tagName) - extractIndex(b.tagName));
+
+        defaultColorApi.reset();
 
         for (const coll of collections) {
             // Имя таблицы: первый TableName_N
