@@ -42,6 +42,7 @@ export type TVahTableRange = {
  * Таблица ВАХ
  */
 export type TVahTable = {
+    id: string;
     tableName: string;
     points: TVahPoint[];
     style: TVahStyle;
