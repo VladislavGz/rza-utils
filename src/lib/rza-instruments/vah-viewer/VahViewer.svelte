@@ -101,12 +101,36 @@
 					{#if viewedVahFile.content.status === 'loading'}
 						<Loader />
 					{:else if viewedVahFile.content.status === 'success'}
+						<div class="abs-container">
+							{#if panelOptions.info}
+								<VahFileInfo
+									fileName={viewedVahFile.name}
+									content={viewedVahFile.content}
+									onClose={() => {
+										panelOptions.info = false;
+									}}
+								/>
+							{/if}
+							{#if panelOptions.legend}
+								<VahFileLegend
+									data={viewedVahFile.content.content.data}
+									onClose={() => {
+										panelOptions.legend = false;
+									}}
+								/>
+							{/if}
+						</div>
+
 						<VahComponent
 							content={viewedVahFile.content}
-                            onChangeViewPos={(vp) => {
-                                if (viewedVahFile.content.status !== 'success') return;
-                                viewedVahFile.content.viewPosition = vp;
-                            }}
+							viewSettings={{
+								showPoints: panelOptions.points,
+								useSmoothing: panelOptions.smooth
+							}}
+							onChangeViewPos={(vp) => {
+								if (viewedVahFile.content.status !== 'success') return;
+								viewedVahFile.content.viewPosition = vp;
+							}}
 						/>
 					{:else}
 						<ErrorComponent
@@ -163,6 +187,8 @@
 	}
 
 	.vah-content-container {
+		position: relative;
+
 		width: 100%;
 		height: 100%;
 
@@ -171,5 +197,17 @@
 		grid-template-columns: 1fr;
 
 		overflow: hidden;
+	}
+
+	.abs-container {
+		position: absolute;
+		right: 0;
+		top: 12px;
+
+        width: 380px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
 	}
 </style>
