@@ -121,12 +121,6 @@ export type TVahSettings = {
         minVoltageScale: number;
     }
 
-    defaultVahStyle: {
-        colors: string[];
-        lineWidth: number;
-        lineStyle: TLineStyle;
-    };
-
     lineDash: Record<TLineStyle, number[]>;
 
     style: Record<TColorMode, TVahGraphicStyle>;
