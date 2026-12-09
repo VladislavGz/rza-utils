@@ -27,12 +27,10 @@
 				const { newScale, oldVp, cursor: m } = e;
 				if (!m) return;
 
-				const dsc =
-					(newScale.currentScale - oldVp.scale.currentScale) / newScale.currentScale;
-				const dsv =
-					(newScale.voltageScale - oldVp.scale.voltageScale) / newScale.voltageScale;
+				const dsc = (newScale.currentScale - oldVp.scale.currentScale) / newScale.currentScale;
+				const dsv = (newScale.voltageScale - oldVp.scale.voltageScale) / newScale.voltageScale;
 
-                const dx = (m.x - oldVp.origin.x) * dsc;
+				const dx = (m.x - oldVp.origin.x) * dsc;
 				const dy = (m.y - oldVp.origin.y - vah.getBaseVoltageCtx()) * dsv;
 
 				onChangeViewPos({
@@ -45,7 +43,7 @@
 			});
 
 			vah.onVah('move', (e) => {
-                const {oldVp, movement} = e;
+				const { oldVp, movement } = e;
 
 				const newOrigin: TCtxPoint = {
 					x: oldVp.origin.x + movement.x,
