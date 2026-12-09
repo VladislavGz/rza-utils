@@ -1,5 +1,6 @@
 import type { TLineStyle } from "#lib/rza-instruments/core/Phasor/types.ts";
 import type { TVahContent, TVahFileInfo, TVahPoint, TVahStyle, TVahTable } from "../types";
+import { defaultColorApi } from "./defColor";
 
 function getAttr(el: Element | null | undefined, name: string): string {
     return el?.getAttribute(name) ?? '';
