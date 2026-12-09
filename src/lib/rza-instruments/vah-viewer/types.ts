@@ -86,3 +86,38 @@ export type TVahViewerState = {
     files: TVahFile[];
     activeTabId: string | null;
 }
+
+/**
+ * Опции панели управления просмотрщиком
+ */
+export type TVahPanelOptions = {
+    /**
+     * Отображать информацию о файле
+     * ***общая настройка для всех файлов
+     */
+    info: boolean;
+
+    /**
+     * Отображать легенду
+     * ***общая настройка для всех файлов
+     */
+    legend: boolean;
+
+    /**
+     * Автомасштабирование
+     * ***индивидуальная настройка для всех файлов
+     */
+    autoscale: boolean;
+
+    /**
+     * Сглаживание
+     */
+    smooth: boolean;
+
+    /**
+     * Отображение точек
+     */
+    points: boolean;
+}
+
+export type TVahPanelOption = keyof TVahPanelOptions;
