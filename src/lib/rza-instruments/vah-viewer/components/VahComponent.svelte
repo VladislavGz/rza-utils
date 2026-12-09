@@ -4,15 +4,16 @@
 	import { themeState } from '#lib/services/themeService.svelte.ts';
 	import { Vah } from '#lib/rza-instruments/core/Vah/Vah.ts';
 	import type { TVahContentSuccess } from '../types';
-	import type { TVahViewPosition } from '#lib/rza-instruments/core/Vah/types.ts';
+	import type { TVahViewPosition, TVahViewSettings } from '#lib/rza-instruments/core/Vah/types.ts';
 	import type { TCtxPoint } from '#lib/rza-instruments/core/Drawer/types.ts';
 
 	type TVahComponentProps = {
 		content: TVahContentSuccess;
+		viewSettings: TVahViewSettings;
 		onChangeViewPos: (e: TVahViewPosition) => void;
 	};
 
-	const { content, onChangeViewPos }: TVahComponentProps = $props();
+	const { content, viewSettings, onChangeViewPos }: TVahComponentProps = $props();
 
 	let err = $state.raw<Error | null>(null);
 
@@ -65,7 +66,7 @@
 				vah.setStaticFrame({
 					data: content.content.data,
 					viewPosition: content.viewPosition,
-					viewSettings: content.viewSettings
+					viewSettings
 				});
 			});
 
