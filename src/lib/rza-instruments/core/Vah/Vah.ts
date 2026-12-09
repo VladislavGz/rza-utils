@@ -30,12 +30,6 @@ export class Vah extends Drawer implements IDrawerSubclass {
             minVoltageScale: 0.01
         },
 
-        defaultVahStyle: {
-            colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff'],
-            lineWidth: 2,
-            lineStyle: 'solid'
-        },
-
         lineDash: {
             dashed: [4, 4],
             solid: []
