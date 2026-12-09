@@ -58,7 +58,6 @@ export type TVahContentSuccess = {
         data: TVahTable[]
     },
     viewPosition: TVahViewPosition | 'auto';
-    viewSettings: TVahViewSettings;
 }
 
 type TVahContentError = {
