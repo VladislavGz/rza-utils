@@ -158,11 +158,7 @@ export async function parseVahContent(file: File): Promise<TVahContent> {
         return {
             status: 'success',
             content: parseVahText(text),
-            viewPosition: 'auto',
-            viewSettings: {
-                showPoints: true,
-                useSmoothing: true
-            }
+            viewPosition: 'auto'
         }
     } catch (error) {
         console.error(error);
