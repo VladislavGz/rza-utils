@@ -1,0 +1,5 @@
+<svg class="g-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+	><path
+		d="M10.59,13.41Q10,12.83 10,12t0.59-1.41T12,10t1.41,0.59Q14,11.18 14,12t-0.59,1.41T12,14t-1.41-0.59ZM11,8V3h2V8H11Zm0,13V16h2v5H11Zm5-8V11h5v2H16ZM3,13V11H8v2H3Z"
+	/></svg
+>
