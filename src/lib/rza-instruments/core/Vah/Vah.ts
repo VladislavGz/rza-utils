@@ -102,8 +102,6 @@ export class Vah extends Drawer implements IDrawerSubclass {
         }
     }
 
-    #standartColorCounter: number = -1;
-
     #vahEventHandlers = {
         scale: (event: IVahScaleEvent) => {
             this.#vahEventEmitter.scale.forEach(callback => callback(event));
@@ -223,21 +221,6 @@ export class Vah extends Drawer implements IDrawerSubclass {
             scale: [],
             move: []
         }
-    }
-
-    #getStandartColor(): string {
-        const colors = Vah.settings.defaultVahStyle.colors;
-
-        this.#standartColorCounter++;
-        if (this.#standartColorCounter >= colors.length) {
-            this.#standartColorCounter = 0;
-        }
-
-        return colors[this.#standartColorCounter];
-    }
-
-    #resetStandartColorCounter() {
-        this.#standartColorCounter = -1;
     }
 
     #calcStatic() {
@@ -362,7 +345,6 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
     #drawStatic() {
         const { cnv, ctx } = this.staticLayer;
-        const defaultVahStyle = Vah.settings.defaultVahStyle;
         const { minPxStep, steps } = Vah.settings.axisScales;
 
         const from = this.ctxToVah({ x: 0, y: cnv.height });
@@ -389,9 +371,9 @@ export class Vah extends Drawer implements IDrawerSubclass {
         this.#currentStaticFrame.data.forEach(vahTable => {
             const pts = vahTable.points.map(vahPoint => this.vahToCtx(vahPoint));
 
-            const lineStyle: TLineStyle = vahTable.style.lineStyle || defaultVahStyle.lineStyle;
-            const lineWidth: number = vahTable.style.lineWidth || defaultVahStyle.lineWidth;
-            const color: string = vahTable.style.color || this.#getStandartColor();
+            const lineStyle: TLineStyle = vahTable.style.lineStyle;
+            const lineWidth: number = vahTable.style.lineWidth;
+            const color: string = vahTable.style.color;
 
             ctx.lineWidth = lineWidth;
             ctx.setLineDash(Vah.settings.lineDash[lineStyle])
@@ -526,7 +508,6 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
     rerenderStatic() {
         this.clearStatic();
-        this.#resetStandartColorCounter();
         this.renderStatic();
     }
 
