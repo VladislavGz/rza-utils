@@ -25,9 +25,9 @@ export type TVahPoint = {
  * Стиль ВАХ для конкретной таблицы
  */
 export type TVahStyle = {
-    color: string | null;
-    lineWidth: number | null;
-    lineStyle: TLineStyle | null;
+    color: string;
+    lineWidth: number;
+    lineStyle: TLineStyle;
 }
 
 /**
