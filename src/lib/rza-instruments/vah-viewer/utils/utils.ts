@@ -1,4 +1,5 @@
 import type { TLineStyle } from "#lib/rza-instruments/core/Phasor/types.ts";
+import { getId } from "#lib/utils/getId.ts";
 import type { TVahContent, TVahFileInfo, TVahPoint, TVahStyle, TVahTable } from "../types";
 import { defaultColorApi } from "./defColor";
 
@@ -140,7 +141,7 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
                 if (p.voltage > ranges.voltage.max) ranges.voltage.max = p.voltage;
             }
 
-            data.push({ tableName, points, style, ranges });
+            data.push({ id: getId(), tableName, points, style, ranges });
         }
     }
 
