@@ -6,12 +6,22 @@
 	import { getId } from '#lib/utils/getId.ts';
 	import UpsideToolbar from './components/UpsideToolbar.svelte';
 	import VahComponent from './components/VahComponent.svelte';
-	import type { TVahFile, TVahViewerState } from './types';
+	import VahFileInfo from './components/VahFileInfo.svelte';
+	import VahFileLegend from './components/VahFileLegend.svelte';
+	import type { TVahFile, TVahPanelOptions, TVahViewerState } from './types';
 	import { parseVahContent } from './utils/utils';
 
 	const vvState = $state<TVahViewerState>({
 		files: [],
 		activeTabId: null
+	});
+
+	const panelOptions = $state<TVahPanelOptions>({
+		info: true,
+		legend: true,
+		autoscale: true,
+		smooth: true,
+		points: true
 	});
 
 	const viewedVahFile = $derived<TVahFile | null>(
@@ -75,7 +85,13 @@
 </script>
 
 <div class="vah-viewer">
-	<UpsideToolbar />
+	<UpsideToolbar
+		display={!!viewedVahFile && viewedVahFile.content.status === 'success'}
+		panelState={panelOptions}
+		onChangeOption={(opt) => {
+			panelOptions[opt] = !panelOptions[opt];
+		}}
+	/>
 	{#if vvState.files.length}
 		{#if error}
 			<ErrorComponent message={error.message} button="Ок" onClick={resetState} />
