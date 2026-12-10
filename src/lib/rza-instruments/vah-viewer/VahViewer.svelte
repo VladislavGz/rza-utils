@@ -48,7 +48,7 @@
 		return null;
 	});
 
-	const handleInput = (files: FileList) => {
+	const handleInput = (files: File[]) => {
 		const vahFiles: TVahFile[] = Array.from(files).map((file) => {
 			const vahFile = $state<TVahFile>({
 				id: getId(),
