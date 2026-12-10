@@ -16,17 +16,25 @@
 		activeTabId: null
 	});
 
-	const panelOptions = $state<TVahPanelOptions>({
+	const viewedVahFile = $derived<TVahFile | null>(
+		vvState.files.find((file) => file.id === vvState.activeTabId) || null
+	);
+
+	const controlOptions = $state({
 		info: true,
 		legend: true,
-		autoscale: true,
 		smooth: true,
 		points: true
 	});
 
-	const viewedVahFile = $derived<TVahFile | null>(
-		vvState.files.find((file) => file.id === vvState.activeTabId) || null
-	);
+	const panelOptions = $derived<TVahPanelOptions>({
+		...controlOptions,
+		autoscale: viewedVahFile
+			? viewedVahFile.content.status === 'success'
+				? viewedVahFile.content.viewPosition === 'auto'
+				: false
+			: false
+	});
 
 	const maxFilesCount: number = 100;
 	const format: string = '.r21_transI';
@@ -89,7 +97,13 @@
 		display={!!viewedVahFile && viewedVahFile.content.status === 'success'}
 		panelState={panelOptions}
 		onChangeOption={(opt) => {
-			panelOptions[opt] = !panelOptions[opt];
+			if (opt === 'autoscale') {
+				if (viewedVahFile && viewedVahFile.content.status === 'success') {
+					viewedVahFile.content.viewPosition = 'auto';
+				}
+			} else {
+				controlOptions[opt] = !controlOptions[opt];
+			}
 		}}
 	/>
 	{#if vvState.files.length}
@@ -107,7 +121,7 @@
 									fileName={viewedVahFile.name}
 									content={viewedVahFile.content}
 									onClose={() => {
-										panelOptions.info = false;
+										controlOptions.info = false;
 									}}
 								/>
 							{/if}
@@ -115,7 +129,7 @@
 								<VahFileLegend
 									data={viewedVahFile.content.content.data}
 									onClose={() => {
-										panelOptions.legend = false;
+										controlOptions.legend = false;
 									}}
 								/>
 							{/if}
