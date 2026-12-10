@@ -220,10 +220,10 @@
 		right: 0;
 		top: 12px;
 
-        width: 380px;
+		width: 380px;
 
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
 	}
 </style>
