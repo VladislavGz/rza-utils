@@ -20,7 +20,7 @@
 		oninput(files);
 	};
 
-	let dragState: Boolean = $state(false);
+	let dragState: boolean = $state(false);
 
 	const handleDragOver = (e: DragEvent) => {
 		e.preventDefault();
