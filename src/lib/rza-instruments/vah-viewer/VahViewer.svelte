@@ -9,6 +9,7 @@
 	import VahFileInfo from './components/VahFileInfo.svelte';
 	import VahFileLegend from './components/VahFileLegend.svelte';
 	import type { TVahFile, TVahPanelOptions, TVahViewerState } from './types';
+	import { getExampleVah } from './utils/getExampleVah';
 	import { parseVahContent } from './utils/utils';
 
 	const vvState = $state<TVahViewerState>({
@@ -176,6 +177,7 @@
 				text="Поддерживаются файлы формата {format}"
 				oninput={handleInput}
 				multiple={true}
+				example={getExampleVah()}
 			/>
 		</div>
 	{/if}
