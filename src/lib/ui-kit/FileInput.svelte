@@ -7,17 +7,23 @@
 		text?: string | null;
 		accept?: string;
 		multiple?: boolean;
-		oninput: (files: FileList) => void;
+		example?: File | null;
+		oninput: (files: File[]) => void;
 	};
 
-	const { accept = '.', text = null, multiple = false, oninput }: TFileInputProps = $props();
+	const {
+		accept,
+		text = null,
+		multiple = false,
+		example = null,
+		oninput
+	}: TFileInputProps = $props();
 
 	const handleInputFile: FormEventHandler<HTMLInputElement> = (e) => {
 		const input = e.target as HTMLInputElement;
 		const files = input.files;
 		if (!files || !files.length) return;
-
-		oninput(files);
+		oninput(Array.from(files));
 	};
 
 	let dragState: boolean = $state(false);
@@ -34,7 +40,12 @@
 	const handleDrop = (e: DragEvent) => {
 		e.preventDefault();
 		if (!e.dataTransfer?.files.length) return;
-		oninput(e.dataTransfer.files);
+		oninput(Array.from(e.dataTransfer.files));
+	};
+
+	const handleOpenExample = () => {
+		if (!example) return;
+		oninput([example]);
 	};
 </script>
 
@@ -55,11 +66,22 @@
 			<span class="g-main-text _g-font-main drop-text">{text}</span>
 		{/if}
 	</label>
-	<div class="bottom-panel">
-		<span class="g-main-text _g-font-main">или</span>
-		<label class="input-label" for="real-input">
-			<span class="g-main-text _g-font-main label-button">Выбрать в каталоге</span>
-		</label>
+	<div class="bottom-panel-wrapper">
+		<div class="bottom-panel">
+			<span class="g-main-text _g-font-main">или</span>
+			<label class="input-label" for="real-input">
+				<span class="g-main-text _g-font-main label-button">Выбрать в каталоге</span>
+			</label>
+		</div>
+		{#if example}
+			<div class="bottom-panel">
+				<span class="g-main-text _g-font-main">или</span>
+				<button
+					class="g-main-text _g-font-main label-button"
+					onclick={handleOpenExample}>Открыть пример</button
+				>
+			</div>
+		{/if}
 	</div>
 
 	<input oninput={handleInputFile} id="real-input" class="input" type="file" {accept} {multiple} />
@@ -102,6 +124,12 @@
 
 	.drop-text {
 		pointer-events: none;
+	}
+
+	.bottom-panel-wrapper {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
 	}
 
 	.bottom-panel {
