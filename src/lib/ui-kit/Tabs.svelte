@@ -37,7 +37,7 @@
 
 <style>
 	.tabs {
-		padding: 12px 0;
+		padding: 8px 0;
 
 		display: flex;
 		flex-direction: row;
