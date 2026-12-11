@@ -141,7 +141,7 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
                 if (p.voltage > ranges.voltage.max) ranges.voltage.max = p.voltage;
             }
 
-            data.push({ id: getId(), tableName, points, style, ranges });
+            data.push({ id: getId(), tableName, points, style, ranges, isVisible: true });
         }
     }
 
