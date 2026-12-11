@@ -315,6 +315,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
         //отрисовка сетки
         ctx.strokeStyle = style.gridColor;
+        ctx.lineWidth = 1;
         let px = xScaleData.startPx;
         ctx.beginPath();
         while (px < cnv.width) {
