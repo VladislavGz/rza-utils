@@ -276,7 +276,9 @@ export class Vah extends Drawer implements IDrawerSubclass {
         ctx.beginPath();
         ctx.moveTo(scalesSize.y + 0.5, 0);
         ctx.lineTo(scalesSize.y + 0.5, cnv.height - scalesSize.x + 0.5);
-        ctx.lineTo(cnv.width, cnv.height - scalesSize.x + 0.5);
+        ctx.lineTo(cnv.width - 0.5, cnv.height - scalesSize.x + 0.5);
+        ctx.lineTo(cnv.width - 0.5, 0.5);
+        ctx.lineTo(scalesSize.y, 0.5)
         ctx.stroke();
 
         //отрисовка подписей
