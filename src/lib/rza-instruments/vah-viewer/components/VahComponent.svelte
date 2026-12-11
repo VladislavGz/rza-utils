@@ -62,7 +62,8 @@
 
 			$effect(() => {
 				vah.setStaticFrame({
-					data: content.content.data,
+                    //пересборка массива нужна для создания глубокой реактивной зависимости от элементов массива
+					data: [...content.content.data],
 					viewPosition: content.viewPosition,
 					viewSettings
 				});
