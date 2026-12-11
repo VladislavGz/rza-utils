@@ -7,15 +7,19 @@
 	import LogoCommon from '#lib/components/LogoCommon.svelte';
 	import ThemeButton from '#lib/components/ThemeButton.svelte';
 	import ToolbarButton from '#lib/ui-kit/ToolbarButton.svelte';
-	import type { TVahPanelOption, TVahPanelOptions } from '../types';
+	import ToolbarButtonText from '#lib/ui-kit/ToolbarButtonText.svelte';
+	import type { TVahPanelOption, TVahPanelOptions, TVahViewerMode } from '../types';
 
 	type TUpsideToolbarProps = {
+		viewMode: TVahViewerMode;
 		display: boolean;
 		panelState: TVahPanelOptions;
 		onChangeOption: (option: TVahPanelOption) => void;
+		onChangeViewMode: (mode: TVahViewerMode) => void;
 	};
 
-	const { display, panelState, onChangeOption }: TUpsideToolbarProps = $props();
+	const { viewMode, display, panelState, onChangeOption, onChangeViewMode }: TUpsideToolbarProps =
+		$props();
 </script>
 
 <div class="upside-toolbar">
@@ -23,6 +27,18 @@
 		<LogoCommon />
 		{#if display}
 			<div class="panel">
+				<ToolbarButtonText
+					mode={viewMode === 'grapher' ? 'active' : 'normal'}
+					onClick={() => {
+						onChangeViewMode('grapher');
+					}}>График</ToolbarButtonText
+				>
+				<ToolbarButtonText
+					mode={viewMode === 'table' ? 'active' : 'normal'}
+					onClick={() => {
+						onChangeViewMode('table');
+					}}>Таблица</ToolbarButtonText
+				>
 				<ToolbarButton
 					mode={panelState.info ? 'active' : 'normal'}
 					onClick={() => {
