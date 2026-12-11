@@ -1,5 +1,7 @@
 <script lang="ts">
 	import CloseSVG from '#lib/assets/icons/CloseSVG.svelte';
+	import VisibilityOffSVG from '#lib/assets/icons/VisibilityOffSVG.svelte';
+	import VisibilitySVG from '#lib/assets/icons/VisibilitySVG.svelte';
 	import IconButton from '#lib/ui-kit/IconButton.svelte';
 	import Paragraph from '#lib/ui-kit/Paragraph.svelte';
 	import Title from '#lib/ui-kit/Title.svelte';
@@ -8,9 +10,10 @@
 	type TVahFileLegendProps = {
 		data: TVahTable[];
 		onClose: () => void;
+		onChangeVisibility: (tableId: string, isVisible: boolean) => void;
 	};
 
-	const { data, onClose }: TVahFileLegendProps = $props();
+	const { data, onClose, onChangeVisibility }: TVahFileLegendProps = $props();
 
 	const attachColor = (s: HTMLSpanElement) => {
 		const tableId = s.getAttribute('data-tableid');
@@ -37,6 +40,18 @@
 		{#each data as table (table.id)}
 			<li class="item">
 				<span data-tableid={table.id} class="color" {@attach attachColor}></span>
+				<IconButton
+					size="micro"
+					onClick={() => {
+						onChangeVisibility(table.id, !table.isVisible);
+					}}
+				>
+					{#if table.isVisible}
+						<VisibilitySVG />
+					{:else}
+						<VisibilityOffSVG />
+					{/if}
+				</IconButton>
 				<Paragraph>{table.tableName}</Paragraph>
 			</li>
 		{/each}
