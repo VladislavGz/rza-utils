@@ -88,6 +88,7 @@ export type TVahViewerMode = 'grapher' | 'table';
  * Состояние просмотрщика
  */
 export type TVahViewerState = {
+    viewMode: TVahViewerMode;
     files: TVahFile[];
     activeTabId: string | null;
 }
