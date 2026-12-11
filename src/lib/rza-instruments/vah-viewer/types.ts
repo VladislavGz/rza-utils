@@ -79,6 +79,10 @@ export type TVahFile = {
     content: TVahContent;
 }
 
+/**
+ * Режим просмотра
+ */
+export type TVahViewerMode = 'grapher' | 'table';
 
 /**
  * Состояние просмотрщика
