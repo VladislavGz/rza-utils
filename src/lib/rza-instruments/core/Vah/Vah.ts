@@ -234,7 +234,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
         let minCurrent = 0;
         let maxCurrent = 1;
 
-        this.#currentStaticFrame.data.forEach(({ ranges }) => {
+        this.#currentStaticFrame.data.forEach(({ ranges, isVisible }) => {
+            if (!isVisible) return;
             if (ranges.current.min < minCurrent) minCurrent = ranges.current.min;
             if (ranges.current.max > maxCurrent) maxCurrent = ranges.current.max;
             if (ranges.voltage.min < minVoltage) minVoltage = ranges.voltage.min;
@@ -369,6 +370,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
         this.#drawGrid(xScaleData, yScaleData);
 
         this.#currentStaticFrame.data.forEach(vahTable => {
+            if (!vahTable.isVisible) return;
+
             const pts = vahTable.points.map(vahPoint => this.vahToCtx(vahPoint));
 
             const lineStyle: TLineStyle = vahTable.style.lineStyle;
