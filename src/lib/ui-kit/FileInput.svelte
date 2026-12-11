@@ -77,6 +77,7 @@
 			<div class="bottom-panel">
 				<span class="g-main-text _g-font-main">или</span>
 				<button
+                    type="button"
 					class="g-main-text _g-font-main label-button"
 					onclick={handleOpenExample}>Открыть пример</button
 				>
