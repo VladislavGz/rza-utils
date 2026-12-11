@@ -316,11 +316,13 @@ export class Vah extends Drawer implements IDrawerSubclass {
         //отрисовка сетки
         ctx.strokeStyle = style.gridColor;
         ctx.lineWidth = 1;
+        let v;
         let px = xScaleData.startPx;
         ctx.beginPath();
         while (px < cnv.width) {
-            ctx.moveTo(px, 0);
-            ctx.lineTo(px, cnv.height);
+            v = Math.round(px) + 0.5;
+            ctx.moveTo(v, 0);
+            ctx.lineTo(v, cnv.height);
             px += xScaleData.stepPx;
         }
         ctx.stroke();
@@ -328,8 +330,9 @@ export class Vah extends Drawer implements IDrawerSubclass {
         px = this.#baseVoltageCtx - yScaleData.startPx;
         ctx.beginPath();
         while (px > 0) {
-            ctx.moveTo(0, px);
-            ctx.lineTo(cnv.width, px);
+            v = Math.round(px) + 0.5;
+            ctx.moveTo(0, v);
+            ctx.lineTo(cnv.width, v);
             px -= yScaleData.stepPx;
         }
         ctx.stroke();
@@ -497,7 +500,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
     }
 
     renderStatic() {
-        const {cnv} = this.staticLayer;
+        const { cnv } = this.staticLayer;
         if (cnv.width < 250 || cnv.height < 250) return;
 
         this.#calcStatic();
@@ -505,9 +508,9 @@ export class Vah extends Drawer implements IDrawerSubclass {
     }
 
     renderDynamic() {
-        const {cnv} = this.dynamicLayer;
+        const { cnv } = this.dynamicLayer;
         if (cnv.width < 250 || cnv.height < 250) return;
-        
+
         this.#calcDynamic();
         this.#drawDynamic();
     }
