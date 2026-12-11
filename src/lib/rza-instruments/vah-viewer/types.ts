@@ -46,6 +46,7 @@ export type TVahTable = {
     tableName: string;
     points: TVahPoint[];
     style: TVahStyle;
+    isVisible: boolean;
     ranges: {
         voltage: TVahTableRange;
         current: TVahTableRange;
