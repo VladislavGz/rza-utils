@@ -341,7 +341,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
         const axis = this.vahToCtx({ current: 0, voltage: 0 });
 
         ctx.strokeStyle = style.axisColor;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(0, axis.y + 0.5);
         ctx.lineTo(cnv.width, axis.y + 0.5);
