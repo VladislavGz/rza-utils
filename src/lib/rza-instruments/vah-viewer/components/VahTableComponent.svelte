@@ -42,7 +42,7 @@
 
 <style>
 	.vah-table {
-		width: 400px;
+		width: 320px;
 		height: min-content;
 
 		display: grid;
