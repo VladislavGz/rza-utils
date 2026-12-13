@@ -6,33 +6,39 @@
 	import type { TVahContentSuccess } from '../types';
 
 	type TVahFileInfoProps = {
+		mode: 'full' | 'partial';
 		fileName: string;
 		content: TVahContentSuccess;
-		onClose: () => void;
+		onClose?: () => void;
 	};
 
-	const { fileName, content, onClose }: TVahFileInfoProps = $props();
+	const { mode, fileName, content, onClose }: TVahFileInfoProps = $props();
 
 	const info = $derived(content.content.info);
 </script>
 
 <div class="vah-file-info">
 	<Title level={3}>Сведения о файле</Title>
-	<div class="btn">
-		<IconButton
-			size="small"
-			mode="normal"
-			onClick={() => {
-				onClose();
-			}}
-		>
-			<CloseSVG />
-		</IconButton>
-	</div>
+	{#if onClose}
+		<div class="btn">
+			<IconButton
+				size="small"
+				mode="normal"
+				onClick={() => {
+					onClose();
+				}}
+			>
+				<CloseSVG />
+			</IconButton>
+		</div>
+	{/if}
+
 	<InfoField title="Имя файла" value={fileName} />
 	<InfoField title="Организация" value={info.organization || 'Не указано'} />
-	<!-- <InfoField title='Подстанция' value={info.substation || 'Не указано'}/>
-    <InfoField title='Проверяющий' value={info.tester || 'Не указано'}/> -->
+	{#if mode === 'full'}
+		<InfoField title="Подстанция" value={info.substation || 'Не указано'} />
+		<InfoField title="Проверяющий" value={info.tester || 'Не указано'} />
+	{/if}
 	<InfoField title="Номер прибора" value={info.deviceNumber.toFixed(0) || 'Не указано'} />
 	<InfoField title="Дата проверки" value={info.dateTime.toLocaleDateString() || 'Не указано'} />
 </div>
