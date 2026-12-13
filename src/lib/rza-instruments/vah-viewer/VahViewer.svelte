@@ -8,11 +8,13 @@
 	import VahComponent from './components/VahComponent.svelte';
 	import VahFileInfo from './components/VahFileInfo.svelte';
 	import VahFileLegend from './components/VahFileLegend.svelte';
+	import VahTableViewer from './components/VahTableViewer.svelte';
 	import type { TVahFile, TVahPanelOptions, TVahViewerState } from './types';
 	import { getExampleVah } from './utils/getExampleVah';
 	import { parseVahContent } from './utils/utils';
 
 	const vvState = $state<TVahViewerState>({
+		viewMode: 'grapher',
 		files: [],
 		activeTabId: null
 	});
@@ -95,6 +97,7 @@
 
 <div class="vah-viewer">
 	<UpsideToolbar
+		viewMode={vvState.viewMode}
 		display={!!viewedVahFile && viewedVahFile.content.status === 'success'}
 		panelState={panelOptions}
 		onChangeOption={(opt) => {
@@ -106,58 +109,15 @@
 				controlOptions[opt] = !controlOptions[opt];
 			}
 		}}
+		onChangeViewMode={(mode) => {
+			vvState.viewMode = mode;
+		}}
 	/>
 	{#if vvState.files.length}
 		{#if error}
 			<ErrorComponent message={error.message} button="Ок" onClick={resetState} />
 		{:else}
 			<div class="vah-content-container">
-				{#if viewedVahFile}
-					{#if viewedVahFile.content.status === 'loading'}
-						<Loader />
-					{:else if viewedVahFile.content.status === 'success'}
-						<div class="abs-container">
-							{#if panelOptions.info}
-								<VahFileInfo
-									fileName={viewedVahFile.name}
-									content={viewedVahFile.content}
-									onClose={() => {
-										controlOptions.info = false;
-									}}
-								/>
-							{/if}
-							{#if panelOptions.legend}
-								<VahFileLegend
-									data={viewedVahFile.content.content.data}
-									onClose={() => {
-										controlOptions.legend = false;
-									}}
-								/>
-							{/if}
-						</div>
-
-						<VahComponent
-							content={viewedVahFile.content}
-							viewSettings={{
-								showPoints: panelOptions.points,
-								useSmoothing: panelOptions.smooth
-							}}
-							onChangeViewPos={(vp) => {
-								if (viewedVahFile.content.status !== 'success') return;
-								viewedVahFile.content.viewPosition = vp;
-							}}
-						/>
-					{:else}
-						<ErrorComponent
-							message={viewedVahFile.content.message}
-							button="Закрыть файл"
-							onClick={() => {
-								closeFile(viewedVahFile.id);
-							}}
-						/>
-					{/if}
-				{/if}
-
 				<Tabs
 					tabs={vvState.files}
 					activeTabId={vvState.activeTabId}
@@ -168,6 +128,72 @@
 						closeFile(id);
 					}}
 				/>
+				{#if viewedVahFile}
+					{#if viewedVahFile.content.status === 'loading'}
+						<Loader />
+					{:else if viewedVahFile.content.status === 'success'}
+						{#if vvState.viewMode === 'grapher'}
+							<div class="abs-container">
+								{#if panelOptions.info}
+									<VahFileInfo
+										mode="partial"
+										fileName={viewedVahFile.name}
+										content={viewedVahFile.content}
+										onClose={() => {
+											controlOptions.info = false;
+										}}
+									/>
+								{/if}
+								{#if panelOptions.legend}
+									<VahFileLegend
+										data={viewedVahFile.content.content.data}
+										onClose={() => {
+											controlOptions.legend = false;
+										}}
+										onChangeVisibility={(tabelId, isVisible) => {
+											if (viewedVahFile.content.status !== 'success') return;
+											const data = viewedVahFile.content.content.data;
+											const index = data.findIndex((table) => table.id === tabelId);
+											if (index === -1) return;
+
+											/**
+											 * Здесь нужно именно пересобирать объект TVahTable, а не просто
+											 * менять свойство isVisible. Связано с отслеживанием глубоких
+											 * реактивных зависимостей Svelte
+											 */
+											data[index] = {
+												...data[index],
+												isVisible
+											};
+										}}
+									/>
+								{/if}
+							</div>
+
+							<VahComponent
+								content={viewedVahFile.content}
+								viewSettings={{
+									showPoints: panelOptions.points,
+									useSmoothing: panelOptions.smooth
+								}}
+								onChangeViewPos={(vp) => {
+									if (viewedVahFile.content.status !== 'success') return;
+									viewedVahFile.content.viewPosition = vp;
+								}}
+							/>
+						{:else}
+							<VahTableViewer fileName={viewedVahFile.name} content={viewedVahFile.content} />
+						{/if}
+					{:else}
+						<ErrorComponent
+							message={viewedVahFile.content.message}
+							button="Закрыть файл"
+							onClick={() => {
+								closeFile(viewedVahFile.id);
+							}}
+						/>
+					{/if}
+				{/if}
 			</div>
 		{/if}
 	{:else}
@@ -209,7 +235,7 @@
 		height: 100%;
 
 		display: grid;
-		grid-template-rows: 1fr auto;
+		grid-template-rows: auto 1fr;
 		grid-template-columns: 1fr;
 
 		overflow: hidden;
