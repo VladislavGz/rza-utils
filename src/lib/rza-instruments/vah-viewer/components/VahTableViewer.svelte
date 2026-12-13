@@ -35,10 +35,6 @@
 		overflow: hidden;
 	}
 
-	.file-info-container {
-		max-width: 400px;
-	}
-
 	.wrapper {
 		width: 100%;
 		display: flex;
@@ -53,10 +49,6 @@
 		.vah-table-viewer {
 			flex-direction: column;
 			overflow-y: scroll;
-		}
-
-		.file-info-container {
-			max-width: none;
 		}
 
 		.wrapper {
