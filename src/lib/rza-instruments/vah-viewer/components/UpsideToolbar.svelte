@@ -39,46 +39,48 @@
 						onChangeViewMode('table');
 					}}>Таблица</ToolbarButtonText
 				>
-				<ToolbarButton
-					mode={panelState.info ? 'active' : 'normal'}
-					onClick={() => {
-						onChangeOption('info');
-					}}
-				>
-					<InfoISVG />
-				</ToolbarButton>
-				<ToolbarButton
-					mode={panelState.legend ? 'active' : 'normal'}
-					onClick={() => {
-						onChangeOption('legend');
-					}}
-				>
-					<LegendToggleSVG />
-				</ToolbarButton>
-				<ToolbarButton
-					mode={panelState.autoscale ? 'active' : 'normal'}
-					onClick={() => {
-						onChangeOption('autoscale');
-					}}
-				>
-					<HdrAutoSVG />
-				</ToolbarButton>
-				<ToolbarButton
-					mode={panelState.smooth ? 'active' : 'normal'}
-					onClick={() => {
-						onChangeOption('smooth');
-					}}
-				>
-					<FunctionSVG />
-				</ToolbarButton>
-				<ToolbarButton
-					mode={panelState.points ? 'active' : 'normal'}
-					onClick={() => {
-						onChangeOption('points');
-					}}
-				>
-					<PointScanSVG />
-				</ToolbarButton>
+				{#if viewMode === 'grapher'}
+					<ToolbarButton
+						mode={panelState.info ? 'active' : 'normal'}
+						onClick={() => {
+							onChangeOption('info');
+						}}
+					>
+						<InfoISVG />
+					</ToolbarButton>
+					<ToolbarButton
+						mode={panelState.legend ? 'active' : 'normal'}
+						onClick={() => {
+							onChangeOption('legend');
+						}}
+					>
+						<LegendToggleSVG />
+					</ToolbarButton>
+					<ToolbarButton
+						mode={panelState.autoscale ? 'active' : 'normal'}
+						onClick={() => {
+							onChangeOption('autoscale');
+						}}
+					>
+						<HdrAutoSVG />
+					</ToolbarButton>
+					<ToolbarButton
+						mode={panelState.smooth ? 'active' : 'normal'}
+						onClick={() => {
+							onChangeOption('smooth');
+						}}
+					>
+						<FunctionSVG />
+					</ToolbarButton>
+					<ToolbarButton
+						mode={panelState.points ? 'active' : 'normal'}
+						onClick={() => {
+							onChangeOption('points');
+						}}
+					>
+						<PointScanSVG />
+					</ToolbarButton>
+				{/if}
 			</div>
 		{/if}
 	</div>
