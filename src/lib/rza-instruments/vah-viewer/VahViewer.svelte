@@ -133,54 +133,56 @@
 						<Loader />
 					{:else if viewedVahFile.content.status === 'success'}
 						{#if vvState.viewMode === 'grapher'}
-							<div class="abs-container">
-								{#if panelOptions.info}
-									<VahFileInfo
-										mode="partial"
-										fileName={viewedVahFile.name}
-										content={viewedVahFile.content}
-										onClose={() => {
-											controlOptions.info = false;
-										}}
-									/>
-								{/if}
-								{#if panelOptions.legend}
-									<VahFileLegend
-										data={viewedVahFile.content.content.data}
-										onClose={() => {
-											controlOptions.legend = false;
-										}}
-										onChangeVisibility={(tabelId, isVisible) => {
-											if (viewedVahFile.content.status !== 'success') return;
-											const data = viewedVahFile.content.content.data;
-											const index = data.findIndex((table) => table.id === tabelId);
-											if (index === -1) return;
+							<div class="wrapper">
+								<div class="abs-container">
+									{#if panelOptions.info}
+										<VahFileInfo
+											mode="partial"
+											fileName={viewedVahFile.name}
+											content={viewedVahFile.content}
+											onClose={() => {
+												controlOptions.info = false;
+											}}
+										/>
+									{/if}
+									{#if panelOptions.legend}
+										<VahFileLegend
+											data={viewedVahFile.content.content.data}
+											onClose={() => {
+												controlOptions.legend = false;
+											}}
+											onChangeVisibility={(tabelId, isVisible) => {
+												if (viewedVahFile.content.status !== 'success') return;
+												const data = viewedVahFile.content.content.data;
+												const index = data.findIndex((table) => table.id === tabelId);
+												if (index === -1) return;
 
-											/**
-											 * Здесь нужно именно пересобирать объект TVahTable, а не просто
-											 * менять свойство isVisible. Связано с отслеживанием глубоких
-											 * реактивных зависимостей Svelte
-											 */
-											data[index] = {
-												...data[index],
-												isVisible
-											};
-										}}
-									/>
-								{/if}
+												/**
+												 * Здесь нужно именно пересобирать объект TVahTable, а не просто
+												 * менять свойство isVisible. Связано с отслеживанием глубоких
+												 * реактивных зависимостей Svelte
+												 */
+												data[index] = {
+													...data[index],
+													isVisible
+												};
+											}}
+										/>
+									{/if}
+								</div>
+
+								<VahComponent
+									content={viewedVahFile.content}
+									viewSettings={{
+										showPoints: panelOptions.points,
+										useSmoothing: panelOptions.smooth
+									}}
+									onChangeViewPos={(vp) => {
+										if (viewedVahFile.content.status !== 'success') return;
+										viewedVahFile.content.viewPosition = vp;
+									}}
+								/>
 							</div>
-
-							<VahComponent
-								content={viewedVahFile.content}
-								viewSettings={{
-									showPoints: panelOptions.points,
-									useSmoothing: panelOptions.smooth
-								}}
-								onChangeViewPos={(vp) => {
-									if (viewedVahFile.content.status !== 'success') return;
-									viewedVahFile.content.viewPosition = vp;
-								}}
-							/>
 						{:else}
 							<VahTableViewer fileName={viewedVahFile.name} content={viewedVahFile.content} />
 						{/if}
@@ -229,8 +231,6 @@
 	}
 
 	.vah-content-container {
-		position: relative;
-
 		width: 100%;
 		height: 100%;
 
@@ -241,10 +241,17 @@
 		overflow: hidden;
 	}
 
+    .wrapper {
+        position: relative;
+
+        width: 100%;
+		height: 100%;
+    }
+
 	.abs-container {
 		position: absolute;
 		right: 0;
-		top: 12px;
+		top: 0;
 
 		width: 380px;
 
