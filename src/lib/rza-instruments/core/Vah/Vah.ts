@@ -482,25 +482,61 @@ export class Vah extends Drawer implements IDrawerSubclass {
     }
 
     #drawDynamic() {
-        const cursor = this.#currentDynamicFrame.cursor;
+        const { cursor, magnetPoint } = this.#currentDynamicFrame;
         if (!cursor) return;
 
         const { cnv, ctx } = this.dynamicLayer;
         const { scalesSize } = Vah.settings;
         const style = Vah.settings.style[this.#colorMode];
 
+        let { x, y } = magnetPoint ? this.vahToCtx(magnetPoint.point) : cursor;
+        x = Math.round(x) + 0.5;
+        y = Math.round(y) + 0.5;
+
         //сетка курсора
         ctx.strokeStyle = style.cursorColor;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(scalesSize.y, cursor.y + 0.5);
-        ctx.lineTo(cnv.width, cursor.y + 0.5);
-        ctx.moveTo(cursor.x + 0.5, 0);
-        ctx.lineTo(cursor.x + 0.5, cnv.height - scalesSize.x);
+        ctx.moveTo(scalesSize.y, y);
+        ctx.lineTo(cnv.width, y);
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, cnv.height - scalesSize.x);
         ctx.stroke();
 
+        //примагниченная точка
+        if (magnetPoint) {
+            const { point, pointIndex, tableId } = magnetPoint;
+            const table = this.#currentStaticFrame.data.find(table => table.id === tableId);
+
+            if (table) {
+                const xn = x + 20.5;
+                const yn = y + 20.5;
+
+                ctx.beginPath();
+                ctx.arc(x, y, Vah.settings.magnetSize, 0, 2 * Math.PI);
+                ctx.stroke();
+
+                ctx.fillStyle = style.markerColor;
+                ctx.fillRect(xn, yn, 120, 100);
+
+                ctx.fillStyle = table.style.color;
+                ctx.fillRect(xn + 10, yn + 12, 100, 5);
+
+                ctx.fillStyle = style.fontColor;
+                ctx.font = `${style.fontSize}px ${style.fontFamily}`;
+                ctx.textAlign = "left";
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`${normalizeStrLen(table.tableName, 13)}`, xn + 10, yn + 35);
+                ctx.fillText(`Точка ${pointIndex}`, xn + 10, yn + 52);
+                ctx.fillText(`I: ${point.current.toFixed(3)} А`, xn + 10, yn + 69);
+                ctx.fillText(`U: ${point.voltage.toFixed(3)} В`, xn + 10, yn + 86);
+            }
+        }
+
         //текст указателей
-        const { current, voltage } = this.ctxToVah(cursor);
+        const { current, voltage } = magnetPoint ? magnetPoint.point : this.ctxToVah(cursor);
+        const { x: xc, y: yc } = magnetPoint ? this.vahToCtx(magnetPoint.point) : cursor;
+
         const xText = `${current.toFixed(2)} A`;
         const yText = `${voltage.toFixed(2)} B`;
         const xTextLen = xText.length * 8 + 20;
@@ -511,8 +547,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
         //указатели
         ctx.fillStyle = style.markerColor;
-        ctx.fillRect(cursor.x - 0.5 * xTextLen, cnv.height - scalesSize.x + xTextGap - 0.25 * textH, xTextLen, textH);
-        ctx.fillRect(scalesSize.y - yTextGap + 6, cursor.y - 0.5 * textH, -yTextLen, textH);
+        ctx.fillRect(xc - 0.5 * xTextLen, cnv.height - scalesSize.x + xTextGap - 0.25 * textH, xTextLen, textH);
+        ctx.fillRect(scalesSize.y - yTextGap + 6, yc - 0.5 * textH, -yTextLen, textH);
 
         //подписи указателей
         ctx.fillStyle = style.fontColor;
@@ -520,11 +556,11 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
-        ctx.fillText(xText, cursor.x, cnv.height - scalesSize.x + xTextGap);
+        ctx.fillText(xText, xc, cnv.height - scalesSize.x + xTextGap);
 
         ctx.textAlign = "end";
         ctx.textBaseline = 'middle';
-        ctx.fillText(yText, scalesSize.y - yTextGap, cursor.y);
+        ctx.fillText(yText, scalesSize.y - yTextGap, yc);
     }
 
     destroy() {
