@@ -132,7 +132,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
      * Текущий динамический кадр
      */
     #currentDynamicFrame: TVahDynamicFrame = {
-        cursor: null
+        cursor: null,
+        magnetPoint: null,
     }
 
     /**
@@ -159,14 +160,16 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
             if (e.position.x < scalesSize.y || e.position.y > cnv.height - scalesSize.x) {
                 this.setDynamicFrame({
-                    cursor: null
+                    cursor: null,
+                    magnetPoint: null
                 });
 
                 return;
             }
 
             this.setDynamicFrame({
-                cursor: e.position
+                cursor: e.position,
+                magnetPoint: null
             });
 
             if (e.button === 'C' || e.button === 'L') {
@@ -180,7 +183,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
         super.on('mouseleave', () => {
             this.setDynamicFrame({
-                cursor: null
+                cursor: null,
+                magnetPoint: null
             });
         });
 
@@ -527,7 +531,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
         this.#currentStaticFrame.data = [];
 
         this.#currentDynamicFrame = {
-            cursor: null
+            cursor: null,
+            magnetPoint: null
         }
 
         this.#vahEventEmitter = {
