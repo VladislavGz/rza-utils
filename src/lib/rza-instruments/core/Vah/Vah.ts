@@ -259,7 +259,52 @@ export class Vah extends Drawer implements IDrawerSubclass {
     }
 
     #calcDynamic() {
+        if (this.#currentDynamicFrame.cursor === null) return;
+        if (!this.#currentStaticFrame.viewSettings.useMagnet) return;
+        if (!this.#currentStaticFrame.viewSettings.showPoints) return;
 
+        const { data } = this.#currentStaticFrame;
+        const { x, y } = this.#currentDynamicFrame.cursor;
+        const { magnetSize } = Vah.settings;
+
+        const from = this.ctxToVah({
+            x: x - magnetSize,
+            y: y + magnetSize
+        });
+
+        const to = this.ctxToVah({
+            x: x + magnetSize,
+            y: y - magnetSize
+        });
+
+        let magnetPoint: TVahMagnetPointData | null = null;
+
+        /**
+         * Перебираем с конца, чтобы первыми проверялись те,
+         * которые нарисованы сверху
+         */
+        for (let i = data.length - 1; i >= 0; i--) {
+            const table = data[i];
+            if (!table.isVisible) continue;
+
+            const pts = table.points;
+            for (let i = 0; i < pts.length; i++) {
+                const p = pts[i];
+                if (p.current > from.current && p.current < to.current && p.voltage > from.voltage && p.voltage < to.voltage) {
+                    magnetPoint = {
+                        point: p,
+                        tableId: table.id,
+                        pointIndex: i
+                    }
+
+                    break;
+                }
+            }
+
+            if (magnetPoint) break;
+        }
+
+        this.#currentDynamicFrame.magnetPoint = magnetPoint;
     }
 
     #drawScales(xScaleData: TAxisScaleData, yScaleData: TAxisScaleData) {
