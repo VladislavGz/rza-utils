@@ -46,6 +46,11 @@ export type TVahViewSettings = {
      * Отображение точек храактеристики
      */
     showPoints: boolean;
+
+    /**
+     * Примагничивание курсора к точкам
+     */
+    useMagnet: boolean;
 }
 
 /**
