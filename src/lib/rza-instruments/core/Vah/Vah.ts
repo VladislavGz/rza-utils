@@ -1,11 +1,12 @@
 import type { TVahPoint } from "#lib/rza-instruments/vah-viewer/types.ts";
 import type { TColorMode } from "#lib/types/types.ts";
+import { normalizeStrLen } from "#lib/utils/normalizeStrLen.ts";
 import type { TAxisScaleData } from "../coreTypes";
 import { Drawer } from "../Drawer/Drawer";
 import type { IDrawerSubclass, TCtxPoint } from "../Drawer/types";
 import type { TLineStyle } from "../Phasor/types";
 import { getAxisScaleData } from "../utils/getAxisScaleData";
-import type { IVahMoveEvent, IVahScaleEvent, TVahDynamicFrame, TVahEventHandler, TVahEventName, TVahScale, TVahSettings, TVahStaticFrame, TVahViewPosition } from "./types";
+import type { IVahMoveEvent, IVahScaleEvent, TVahDynamicFrame, TVahEventHandler, TVahEventName, TVahMagnetPointData, TVahScale, TVahSettings, TVahStaticFrame, TVahViewPosition } from "./types";
 
 
 
