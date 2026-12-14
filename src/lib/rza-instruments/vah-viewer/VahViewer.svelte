@@ -114,7 +114,6 @@
 		onChangeViewMode={(mode) => {
 			vvState.viewMode = mode;
 		}}
-		onSettings={() => {}}
 		onSave={() => {}}
 		onPrint={() => {}}
 	/>
