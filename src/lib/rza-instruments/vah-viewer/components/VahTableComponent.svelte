@@ -12,16 +12,17 @@
 	};
 </script>
 
-{#snippet cell(value: string)}
+{#snippet cell(value: string | number)}
 	<div class="g-main-text _g-font-main vah-table-cell" role="columnheader">
 		{value}
 	</div>
 {/snippet}
 
-{#snippet row(values: [string, string], role: 'row' | 'head-row' = 'row')}
+{#snippet row(values: [number | string, string, string], role: 'row' | 'head-row' = 'row')}
 	<div class="vah-table-row {role === 'head-row' ? 'vah-table-head' : null}">
-		{@render cell(values[0])}
+        {@render cell(values[0])}
 		{@render cell(values[1])}
+		{@render cell(values[2])}
 	</div>
 {/snippet}
 
@@ -34,19 +35,19 @@
 
 <div class="vah-table" role="table">
 	{@render datarow(table.tableName)}
-	{@render row(['Напряжение, В', 'Ток, А'], 'head-row')}
-	{#each table.points as { voltage, current }}
-		{@render row([voltage.toString(), current.toString()])}
+	{@render row(['№', 'Напряжение, В', 'Ток, А'], 'head-row')}
+	{#each table.points as { voltage, current }, index}
+		{@render row([index, voltage.toString(), current.toString()])}
 	{/each}
 </div>
 
 <style>
 	.vah-table {
-		width: 320px;
+		/* width: 320px; */
 		height: min-content;
 
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: auto auto auto;
 
 		border-radius: 12px;
 		border: 2px solid var(--bg-main-color-p200);
