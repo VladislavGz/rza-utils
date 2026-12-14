@@ -129,6 +129,11 @@ export type TVahPanelOptions = {
      * Примагничивание курсора к точкам
      */
     magnet: boolean;
+
+    /**
+     * Окно настроек
+     */
+    settings: boolean;
 }
 
 export type TVahPanelOption = keyof TVahPanelOptions;
