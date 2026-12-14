@@ -140,6 +140,11 @@ export type TVahSettings = {
         minVoltageScale: number;
     }
 
+    /**
+     * Размер области примагничивания курсора к точке
+     */
+    magnetSize: number;
+
     lineDash: Record<TLineStyle, number[]>;
 
     style: Record<TColorMode, TVahGraphicStyle>;
