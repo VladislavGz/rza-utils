@@ -28,7 +28,8 @@
 		legend: true,
 		smooth: true,
 		points: true,
-		magnet: true
+		magnet: true,
+        settings: false
 	});
 
 	const panelOptions = $derived<TVahPanelOptions>({
