@@ -1,4 +1,4 @@
-import type { TVahTable } from "#lib/rza-instruments/vah-viewer/types.ts";
+import type { TVahPoint, TVahTable } from "#lib/rza-instruments/vah-viewer/types.ts";
 import type { TColorMode } from "#lib/types/types.ts";
 import type { TCtxPoint } from "../Drawer/types"
 import type { TLineStyle } from "../Phasor/types";
