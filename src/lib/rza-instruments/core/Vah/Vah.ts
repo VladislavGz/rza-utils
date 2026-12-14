@@ -126,7 +126,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
         viewPosition: 'auto',
         viewSettings: {
             showPoints: true,
-            useSmoothing: true
+            useSmoothing: true,
+            useMagnet: true
         }
     }
 
