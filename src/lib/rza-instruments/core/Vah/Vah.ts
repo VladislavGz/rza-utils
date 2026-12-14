@@ -30,6 +30,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
             minVoltageScale: 0.01
         },
 
+        magnetSize: 10,
+
         lineDash: {
             dashed: [4, 4],
             solid: []
