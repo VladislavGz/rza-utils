@@ -20,7 +20,6 @@
 		panelState: TVahPanelOptions;
 		onChangeOption: (option: TVahPanelOption) => void;
 		onChangeViewMode: (mode: TVahViewerMode) => void;
-		onSettings: () => void;
 		onPrint: () => void;
 		onSave: () => void;
 	};
@@ -32,7 +31,6 @@
 		onChangeOption,
 		onChangeViewMode,
 		onSave,
-		onSettings,
 		onPrint
 	}: TUpsideToolbarProps = $props();
 </script>
@@ -111,7 +109,9 @@
 				<div class="subpanel">
 					<ToolbarButton
 						mode="normal"
-						onClick={onSettings}
+						onClick={() => {
+                            onChangeOption('settings');
+                        }}
 					>
 						<SettingsSVG />
 					</ToolbarButton>
