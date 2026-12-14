@@ -539,7 +539,7 @@ export class Vah extends Drawer implements IDrawerSubclass {
 
     setStaticFrame(frame: TVahStaticFrame) {
         this.#currentStaticFrame = frame;
-        this.rerenderStatic();
+        this.rerender();
     }
 
     setDynamicFrame(frame: TVahDynamicFrame) {
