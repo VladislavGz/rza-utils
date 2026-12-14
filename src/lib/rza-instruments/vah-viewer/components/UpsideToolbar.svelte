@@ -3,7 +3,11 @@
 	import HdrAutoSVG from '#lib/assets/icons/HdrAutoSVG.svelte';
 	import InfoISVG from '#lib/assets/icons/InfoISVG.svelte';
 	import LegendToggleSVG from '#lib/assets/icons/LegendToggleSVG.svelte';
+	import MagnetSVG from '#lib/assets/icons/MagnetSVG.svelte';
 	import PointScanSVG from '#lib/assets/icons/PointScanSVG.svelte';
+	import PrintSVG from '#lib/assets/icons/PrintSVG.svelte';
+	import SaveSVG from '#lib/assets/icons/SaveSVG.svelte';
+	import SettingsSVG from '#lib/assets/icons/SettingsSVG.svelte';
 	import LogoCommon from '#lib/components/LogoCommon.svelte';
 	import ThemeButton from '#lib/components/ThemeButton.svelte';
 	import ToolbarButton from '#lib/ui-kit/ToolbarButton.svelte';
@@ -16,10 +20,21 @@
 		panelState: TVahPanelOptions;
 		onChangeOption: (option: TVahPanelOption) => void;
 		onChangeViewMode: (mode: TVahViewerMode) => void;
+		onSettings: () => void;
+		onPrint: () => void;
+		onSave: () => void;
 	};
 
-	const { viewMode, display, panelState, onChangeOption, onChangeViewMode }: TUpsideToolbarProps =
-		$props();
+	const {
+		viewMode,
+		display,
+		panelState,
+		onChangeOption,
+		onChangeViewMode,
+		onSave,
+		onSettings,
+		onPrint
+	}: TUpsideToolbarProps = $props();
 </script>
 
 <div class="upside-toolbar">
@@ -27,60 +42,92 @@
 		<LogoCommon />
 		{#if display}
 			<div class="panel">
-				<ToolbarButtonText
-					mode={viewMode === 'grapher' ? 'active' : 'normal'}
-					onClick={() => {
-						onChangeViewMode('grapher');
-					}}>График</ToolbarButtonText
-				>
-				<ToolbarButtonText
-					mode={viewMode === 'table' ? 'active' : 'normal'}
-					onClick={() => {
-						onChangeViewMode('table');
-					}}>Таблица</ToolbarButtonText
-				>
+				<div class="subpanel">
+					<ToolbarButtonText
+						mode={viewMode === 'grapher' ? 'active' : 'normal'}
+						onClick={() => {
+							onChangeViewMode('grapher');
+						}}>График</ToolbarButtonText
+					>
+					<ToolbarButtonText
+						mode={viewMode === 'table' ? 'active' : 'normal'}
+						onClick={() => {
+							onChangeViewMode('table');
+						}}>Таблица</ToolbarButtonText
+					>
+				</div>
 				{#if viewMode === 'grapher'}
-					<ToolbarButton
-						mode={panelState.info ? 'active' : 'normal'}
-						onClick={() => {
-							onChangeOption('info');
-						}}
-					>
-						<InfoISVG />
-					</ToolbarButton>
-					<ToolbarButton
-						mode={panelState.legend ? 'active' : 'normal'}
-						onClick={() => {
-							onChangeOption('legend');
-						}}
-					>
-						<LegendToggleSVG />
-					</ToolbarButton>
-					<ToolbarButton
-						mode={panelState.autoscale ? 'active' : 'normal'}
-						onClick={() => {
-							onChangeOption('autoscale');
-						}}
-					>
-						<HdrAutoSVG />
-					</ToolbarButton>
-					<ToolbarButton
-						mode={panelState.smooth ? 'active' : 'normal'}
-						onClick={() => {
-							onChangeOption('smooth');
-						}}
-					>
-						<FunctionSVG />
-					</ToolbarButton>
-					<ToolbarButton
-						mode={panelState.points ? 'active' : 'normal'}
-						onClick={() => {
-							onChangeOption('points');
-						}}
-					>
-						<PointScanSVG />
-					</ToolbarButton>
+					<div class="subpanel">
+						<ToolbarButton
+							mode={panelState.info ? 'active' : 'normal'}
+							onClick={() => {
+								onChangeOption('info');
+							}}
+						>
+							<InfoISVG />
+						</ToolbarButton>
+						<ToolbarButton
+							mode={panelState.legend ? 'active' : 'normal'}
+							onClick={() => {
+								onChangeOption('legend');
+							}}
+						>
+							<LegendToggleSVG />
+						</ToolbarButton>
+						<ToolbarButton
+							mode={panelState.autoscale ? 'active' : 'normal'}
+							onClick={() => {
+								onChangeOption('autoscale');
+							}}
+						>
+							<HdrAutoSVG />
+						</ToolbarButton>
+						<ToolbarButton
+							mode={panelState.smooth ? 'active' : 'normal'}
+							onClick={() => {
+								onChangeOption('smooth');
+							}}
+						>
+							<FunctionSVG />
+						</ToolbarButton>
+						<ToolbarButton
+							mode={panelState.points ? 'active' : 'normal'}
+							onClick={() => {
+								onChangeOption('points');
+							}}
+						>
+							<PointScanSVG />
+						</ToolbarButton>
+						<ToolbarButton
+							mode={panelState.magnet ? 'active' : 'normal'}
+							onClick={() => {
+								onChangeOption('magnet');
+							}}
+						>
+							<MagnetSVG />
+						</ToolbarButton>
+					</div>
 				{/if}
+				<div class="subpanel">
+					<ToolbarButton
+						mode="normal"
+						onClick={onSettings}
+					>
+						<SettingsSVG />
+					</ToolbarButton>
+					<ToolbarButton
+						mode="normal"
+						onClick={onSave}
+					>
+						<PrintSVG />
+					</ToolbarButton>
+					<ToolbarButton
+						mode="normal"
+						onClick={onPrint}
+					>
+						<SaveSVG />
+					</ToolbarButton>
+				</div>
 			</div>
 		{/if}
 	</div>
@@ -110,6 +157,17 @@
 	.panel {
 		display: flex;
 		flex-direction: row;
+		gap: 15px;
+	}
+
+	.subpanel {
+		display: flex;
+		flex-direction: row;
 		gap: 10px;
+
+		&:not(:first-child) {
+			border-left: 1px solid var(--pale-text-color);
+			padding-left: 15px;
+		}
 	}
 </style>
