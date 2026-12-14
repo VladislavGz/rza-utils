@@ -113,6 +113,9 @@
 		onChangeViewMode={(mode) => {
 			vvState.viewMode = mode;
 		}}
+		onSettings={() => {}}
+		onSave={() => {}}
+		onPrint={() => {}}
 	/>
 	{#if vvState.files.length}
 		{#if error}
