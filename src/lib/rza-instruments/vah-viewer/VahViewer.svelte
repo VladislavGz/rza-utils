@@ -27,7 +27,8 @@
 		info: true,
 		legend: true,
 		smooth: true,
-		points: true
+		points: true,
+		magnet: true
 	});
 
 	const panelOptions = $derived<TVahPanelOptions>({
@@ -175,7 +176,8 @@
 									content={viewedVahFile.content}
 									viewSettings={{
 										showPoints: panelOptions.points,
-										useSmoothing: panelOptions.smooth
+										useSmoothing: panelOptions.smooth,
+										useMagnet: panelOptions.magnet
 									}}
 									onChangeViewPos={(vp) => {
 										if (viewedVahFile.content.status !== 'success') return;
