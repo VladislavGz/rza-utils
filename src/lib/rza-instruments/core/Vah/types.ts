@@ -63,6 +63,15 @@ export type TVahStaticFrame = {
 }
 
 /**
+ * Данные точки, к которой "примагничен" курсор
+ */
+export type TVahMagnetPointData = {
+    tableId: string;
+    pointIndex: number;
+    point: TVahPoint;
+}
+
+/**
  * Объект динамического кадра графика ВАХ
  */
 export type TVahDynamicFrame = {
@@ -70,6 +79,11 @@ export type TVahDynamicFrame = {
      * Положение курсора
      */
     cursor: TCtxPoint | null;
+
+    /**
+     * Данные точки, к которой "примагничен" курсор
+     */
+    magnetPoint: TVahMagnetPointData | null;
 }
 
 /**
