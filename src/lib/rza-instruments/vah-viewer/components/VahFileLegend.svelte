@@ -2,6 +2,7 @@
 	import CloseSVG from '#lib/assets/icons/CloseSVG.svelte';
 	import VisibilityOffSVG from '#lib/assets/icons/VisibilityOffSVG.svelte';
 	import VisibilitySVG from '#lib/assets/icons/VisibilitySVG.svelte';
+	import ColorSpan from '#lib/ui-kit/ColorSpan.svelte';
 	import IconButton from '#lib/ui-kit/IconButton.svelte';
 	import Paragraph from '#lib/ui-kit/Paragraph.svelte';
 	import Title from '#lib/ui-kit/Title.svelte';
@@ -14,13 +15,6 @@
 	};
 
 	const { data, onClose, onChangeVisibility }: TVahFileLegendProps = $props();
-
-	const attachColor = (s: HTMLSpanElement) => {
-		const tableId = s.getAttribute('data-tableid');
-		const table = data.find((table) => table.id === tableId);
-		if (!table) return;
-		s.style.borderTopColor = table.style.color;
-	};
 </script>
 
 <div class="vah-file-legend">
@@ -39,7 +33,7 @@
 	<ul class="list">
 		{#each data as table (table.id)}
 			<li class="item">
-				<span data-tableid={table.id} class="color" {@attach attachColor}></span>
+				<ColorSpan color={table.style.color} style={table.style.lineStyle} />
 				<IconButton
 					size="micro"
 					onClick={() => {
@@ -85,13 +79,6 @@
 		flex-direction: row;
 		align-items: center;
 		gap: 10px;
-	}
-
-	.color {
-		display: block;
-		height: 0;
-		width: 50px;
-		border-top: 2px solid #fff;
 	}
 
 	.btn {
