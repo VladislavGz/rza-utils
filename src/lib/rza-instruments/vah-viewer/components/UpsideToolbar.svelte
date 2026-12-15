@@ -166,7 +166,7 @@
 		gap: 10px;
 
 		&:not(:first-child) {
-			border-left: 1px solid var(--pale-text-color);
+			border-left: 1px solid var(--bg-main-color-p100);
 			padding-left: 15px;
 		}
 	}
