@@ -110,14 +110,14 @@
 	}
 
 	&::-webkit-scrollbar-thumb {
-		background: var(--bg-main-color-0);
+		background: var(--bg-main-color-p100);
 		border-radius: 15px;
 		border: 6px solid transparent;
 		background-clip: padding-box;
 	}
 
 	&::-webkit-scrollbar-thumb:hover {
-		background: var(--bg-main-color-p100);
+		background: var(--bg-main-color-p200);
 		border-radius: 15px;
 		border: 6px solid transparent;
 		background-clip: padding-box;
