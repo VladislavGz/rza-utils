@@ -468,6 +468,8 @@ export class Vah extends Drawer implements IDrawerSubclass {
                 ctx.stroke();
             }
 
+            ctx.setLineDash([]);
+
             //Отрисовка точек
             const crossSize = 4;
             if (this.#currentStaticFrame.viewSettings.showPoints) {
