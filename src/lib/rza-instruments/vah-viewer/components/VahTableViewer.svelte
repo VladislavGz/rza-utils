@@ -11,7 +11,7 @@
 	const { fileName, content }: TVahTableViewerProps = $props();
 </script>
 
-<div class="g-scrollable-v vah-table-viewer">
+<div class="vah-table-viewer">
 	<div class="file-info-container">
 		<VahFileInfo mode="full" {content} {fileName} />
 	</div>
