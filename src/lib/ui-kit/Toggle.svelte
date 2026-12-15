@@ -21,7 +21,7 @@
 </script>
 
 <div class="toggle">
-	<span class="g-main-text toggle__label" id={`${inputId}-label`}>{legend}</span>
+	<span class="g-main-text _g-font-main toggle__label" id={`${inputId}-label`}>{legend}</span>
 
 	<label class="toggle__switch" for={inputId}>
 		<input
