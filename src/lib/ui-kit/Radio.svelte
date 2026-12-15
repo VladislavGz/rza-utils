@@ -25,10 +25,10 @@
 </script>
 
 <div class="radio" role="radiogroup" aria-labelledby={legendId}>
-	<span class="g-main-text radio__legend" id={legendId}>{legend}</span>
+	<span class="g-main-text _g-font-main radio__legend" id={legendId}>{legend}</span>
 
 	{#each options as option (option)}
-		<label class="radio__option" class:radio__option--checked={selected === option}>
+		<label class="_g-font-main radio__option" class:radio__option--checked={selected === option}>
 			<input
 				class="g-visually-hidden"
 				type="radio"
