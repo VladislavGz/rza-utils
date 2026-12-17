@@ -95,6 +95,8 @@
         overflow-x: hidden;
         overflow-y: auto;
 
+		z-index: 2;
+
 		&._open {
 			transform: scaleY(1);
 		}
