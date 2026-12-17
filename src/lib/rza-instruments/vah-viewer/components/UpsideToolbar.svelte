@@ -58,6 +58,8 @@
 					<div class="subpanel">
 						<ToolbarButton
 							mode={panelState.info ? 'active' : 'normal'}
+							tooltipMessage={panelState.info ? 'Скрыть сведения' : 'Показать сведения'}
+							tooltipPlacment="bottom"
 							onClick={() => {
 								onChangeOption('info');
 							}}
@@ -66,6 +68,8 @@
 						</ToolbarButton>
 						<ToolbarButton
 							mode={panelState.legend ? 'active' : 'normal'}
+							tooltipMessage={panelState.legend ? 'Скрыть легенду' : 'Показать легенду'}
+							tooltipPlacment="bottom"
 							onClick={() => {
 								onChangeOption('legend');
 							}}
@@ -74,6 +78,8 @@
 						</ToolbarButton>
 						<ToolbarButton
 							mode={panelState.autoscale ? 'active' : 'normal'}
+							tooltipMessage="Автопозиционирование"
+							tooltipPlacment="bottom"
 							onClick={() => {
 								onChangeOption('autoscale');
 							}}
@@ -82,6 +88,8 @@
 						</ToolbarButton>
 						<ToolbarButton
 							mode={panelState.smooth ? 'active' : 'normal'}
+							tooltipMessage={panelState.smooth ? 'Отключить сглаживание' : 'Включить сглаживание'}
+							tooltipPlacment="bottom"
 							onClick={() => {
 								onChangeOption('smooth');
 							}}
@@ -90,6 +98,8 @@
 						</ToolbarButton>
 						<ToolbarButton
 							mode={panelState.points ? 'active' : 'normal'}
+							tooltipMessage={panelState.points ? 'Скрыть точки' : 'Показать точки'}
+							tooltipPlacment="bottom"
 							onClick={() => {
 								onChangeOption('points');
 							}}
@@ -98,6 +108,8 @@
 						</ToolbarButton>
 						<ToolbarButton
 							mode={panelState.magnet ? 'active' : 'normal'}
+							tooltipMessage={panelState.magnet ? 'Отключить привязку' : 'Включить привязку'}
+							tooltipPlacment="bottom"
 							onClick={() => {
 								onChangeOption('magnet');
 							}}
@@ -109,20 +121,26 @@
 				<div class="subpanel">
 					<ToolbarButton
 						mode="normal"
+						tooltipMessage="Настройки стилей"
+						tooltipPlacment="bottom"
 						onClick={() => {
-                            onChangeOption('settings');
-                        }}
+							onChangeOption('settings');
+						}}
 					>
 						<SettingsSVG />
 					</ToolbarButton>
 					<ToolbarButton
 						mode="normal"
+						tooltipMessage="Печать"
+						tooltipPlacment="bottom"
 						onClick={onSave}
 					>
 						<PrintSVG />
 					</ToolbarButton>
 					<ToolbarButton
 						mode="normal"
+						tooltipMessage="Сохранить"
+						tooltipPlacment="bottom"
 						onClick={onPrint}
 					>
 						<SaveSVG />
