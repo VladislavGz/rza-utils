@@ -14,16 +14,24 @@
 
 <div class="radio-select" role="radiogroup">
 	<span class="g-main-text _g-font-main radio__legend" id={legendId}>{legend}</span>
-	{@render children()}
+	<div class="select-list">
+		{@render children()}
+	</div>
 </div>
 
 <style>
-    .radio-select {
+	.radio-select {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+
+		user-select: none;
+	}
+
+    .select-list {
         display: flex;
         flex-direction: row;
-        align-items: center;
         gap: 20px;
-
-        user-select: none;
     }
 </style>
