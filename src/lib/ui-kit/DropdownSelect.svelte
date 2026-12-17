@@ -88,6 +88,7 @@
         max-height: 300px;
 
 		border-radius: 24px;
+		border: 3px solid var(--pale-text-color);
 		background-color: var(--bg-main-color-0);
 
 		transition: 0.1s ease-in;
