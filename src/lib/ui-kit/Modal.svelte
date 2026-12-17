@@ -23,9 +23,6 @@
 
 	onMount(() => {
 		const handleEsc = (e: KeyboardEvent) => {
-            e.preventDefault();
-            e.stopPropagation();
-
 			if (e.key === 'Escape') {
                 onEsc && onEsc();
                 return;
