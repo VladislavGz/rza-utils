@@ -1,18 +1,30 @@
 <script lang="ts">
+	import { tooltip } from '#lib/actions/tooltip/tooltip.svelte.ts';
+	import type { TTooltipPlacment } from '#lib/actions/tooltip/types.ts';
 	import type { TUiSize, TUiButtonMode } from '#lib/types/ui-types.ts';
 	import type { Snippet } from 'svelte';
 
 	type TIconButtonProps = {
 		size?: TUiSize;
 		mode?: TUiButtonMode;
+		tooltipMessage?: string;
+		tooltipPlacment?: TTooltipPlacment;
 		onClick: () => void;
 		children: Snippet;
 	};
 
-	const { size = 'auto', mode = 'normal', onClick, children }: TIconButtonProps = $props();
+	const {
+		size = 'auto',
+		mode = 'normal',
+		tooltipMessage,
+		tooltipPlacment,
+		onClick,
+		children
+	}: TIconButtonProps = $props();
 </script>
 
 <button
+	use:tooltip={{ content: tooltipMessage, placement: tooltipPlacment }}
 	type="button"
 	class="icon-button _size-{size} _mode-{mode}"
 	onclick={() => {
