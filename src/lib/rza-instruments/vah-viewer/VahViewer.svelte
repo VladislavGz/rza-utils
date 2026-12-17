@@ -2,14 +2,17 @@
 	import ErrorComponent from '#lib/ui-kit/ErrorComponent.svelte';
 	import FileInput from '#lib/ui-kit/FileInput.svelte';
 	import Loader from '#lib/ui-kit/Loader.svelte';
+	import Modal from '#lib/ui-kit/Modal.svelte';
 	import Tabs from '#lib/ui-kit/Tabs.svelte';
 	import { getId } from '#lib/utils/getId.ts';
+	import { untrack } from 'svelte';
 	import UpsideToolbar from './components/UpsideToolbar.svelte';
 	import VahComponent from './components/VahComponent.svelte';
 	import VahFileInfo from './components/VahFileInfo.svelte';
 	import VahFileLegend from './components/VahFileLegend.svelte';
+	import VahSettings from './components/VahSettings.svelte';
 	import VahTableViewer from './components/VahTableViewer.svelte';
-	import type { TVahFile, TVahPanelOptions, TVahViewerState } from './types';
+	import type { TVahFile, TVahPanelOptions, TVahStyle, TVahViewerState } from './types';
 	import { getExampleVah } from './utils/getExampleVah';
 	import { parseVahContent } from './utils/utils';
 
@@ -29,7 +32,7 @@
 		smooth: true,
 		points: true,
 		magnet: true,
-        settings: false
+		settings: false
 	});
 
 	const panelOptions = $derived<TVahPanelOptions>({
@@ -94,6 +97,63 @@
 		} else {
 			vvState.activeTabId = null;
 		}
+	};
+
+	/**
+	 * Объект для запоминания исходных стилей перед редактированием,
+	 * чтобы вернутсья к ним в случае отмены
+	 */
+	let rememberedStyles: Record<string, TVahStyle> = {};
+
+	$effect(() => {
+		if (!panelOptions.settings) return;
+
+		untrack(() => {
+			if (viewedVahFile?.content.status !== 'success') return;
+
+			try {
+				rememberedStyles = {};
+				viewedVahFile.content.content.data.forEach(
+					(table) => (rememberedStyles[table.id] = { ...table.style })
+				);
+			} catch (error) {
+				rememberedStyles = {};
+				console.error('Не удалось запомнить стили перед редактированием');
+				console.error(error);
+			}
+		});
+	});
+
+	const cancelSettings = () => {
+		if (viewedVahFile?.content.status !== 'success') return;
+
+		viewedVahFile.content.content.data.forEach((table) => {
+			const style = rememberedStyles[table.id];
+
+			if (!style) {
+				console.error(`Не удалось восстановить стиль для таблицы ${table.tableName}`);
+				return;
+			}
+
+			table.style = style;
+		});
+
+		controlOptions.settings = false;
+	};
+
+	const confirmSettings = () => {
+		controlOptions.settings = false;
+	};
+
+	const handleChangeTableStyle = (tableId: string, style: Partial<TVahStyle>) => {
+		if (viewedVahFile?.content.status !== 'success') return;
+		const table = viewedVahFile.content.content.data.find((table) => table.id === tableId);
+		if (!table) return;
+
+		table.style = {
+			...table.style,
+			...style
+		};
 	};
 </script>
 
@@ -190,6 +250,30 @@
 							</div>
 						{:else}
 							<VahTableViewer fileName={viewedVahFile.name} content={viewedVahFile.content} />
+						{/if}
+
+						{#if panelOptions.settings}
+							<Modal
+								title="Настройки стилей"
+								onEsc={cancelSettings}
+								onClickOverlay={cancelSettings}
+								onEnter={confirmSettings}
+							>
+								<VahSettings
+									data={viewedVahFile.content.content.data}
+									onConfirm={confirmSettings}
+									onCancel={cancelSettings}
+									onChangeLineStyle={(tableId, lineStyle) => {
+										handleChangeTableStyle(tableId, { lineStyle });
+									}}
+									onChangeLineWidth={(tableId, lineWidth) => {
+										handleChangeTableStyle(tableId, { lineWidth });
+									}}
+									onChangeLineColor={(tableId, color) => {
+										handleChangeTableStyle(tableId, { color });
+									}}
+								/>
+							</Modal>
 						{/if}
 					{:else}
 						<ErrorComponent
