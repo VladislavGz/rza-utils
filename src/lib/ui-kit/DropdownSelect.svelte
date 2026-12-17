@@ -4,7 +4,7 @@
 	import InteractiveArrow from './InteractiveArrow.svelte';
 
 	type TDropdownSelectProps = {
-		title: string;
+		title?: string;
 		selected: Snippet;
 		children: Snippet;
 	};
@@ -21,7 +21,10 @@
 <svelte:window onclick={close}/>
 
 <div class="dropdown">
-	<Paragraph>{title}</Paragraph>
+	{#if title}
+		<Paragraph>{title}</Paragraph>
+	{/if}
+
 	<div class="dropdown-main">
 		<button class="selector" onclick={(e) => {
             e.stopPropagation();
