@@ -18,7 +18,7 @@
 	const changeState = () => (isOpen ? close() : open());
 </script>
 
-<svelte:window onclick={close}/>
+<svelte:window onclick={close} />
 
 <div class="dropdown">
 	{#if title}
@@ -26,10 +26,13 @@
 	{/if}
 
 	<div class="dropdown-main">
-		<button class="selector" onclick={(e) => {
-            e.stopPropagation();
-            changeState();
-        }}>
+		<button
+			class="selector"
+			onclick={(e) => {
+				e.stopPropagation();
+				changeState();
+			}}
+		>
 			{@render selected()}
 			<InteractiveArrow size="small" direction={isOpen ? 'up' : 'down'} />
 		</button>
@@ -85,15 +88,15 @@
 		transform: scaleY(0);
 
 		width: 100%;
-        max-height: 300px;
+		max-height: 300px;
 
 		border-radius: 24px;
 		border: 3px solid var(--pale-text-color);
 		background-color: var(--bg-main-color-0);
 
 		transition: 0.1s ease-in;
-        overflow-x: hidden;
-        overflow-y: auto;
+		overflow-x: hidden;
+		overflow-y: auto;
 
 		z-index: 2;
 
