@@ -1,20 +1,16 @@
 <script lang="ts">
-	import type { TLineStyle } from "#lib/rza-instruments/core/Phasor/types.ts";
+	import type { TLineStyle } from '#lib/rza-instruments/core/Phasor/types.ts';
 
 	type TColorSpanProps = {
 		color: string;
-        style: TLineStyle;
+		lineStyle: TLineStyle;
+		lineWidth: number;
 	};
 
-	const { color, style }: TColorSpanProps = $props();
-
-	const attachColor = (span: HTMLSpanElement) => {
-		span.style.borderTopColor = color;
-        span.style.borderTopStyle = style;
-	};
+	const { color, lineStyle, lineWidth }: TColorSpanProps = $props();
 </script>
 
-<span {@attach attachColor} class="color-span"></span>
+<span class="color-span" style:border-top="{lineWidth}px {lineStyle} {color}"></span>
 
 <style>
 	.color-span {
