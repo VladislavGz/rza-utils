@@ -4,6 +4,8 @@ import type { TCtxLine, TCtxPoint } from "../Drawer/types";
 
 /**
  * Стиль линии
+ * TODO: нужно вынести этот тип на верхний уровень, т.к. он используется
+ * не только в Phasor
  */
 export type TLineStyle = 'solid' | 'dashed';
 
