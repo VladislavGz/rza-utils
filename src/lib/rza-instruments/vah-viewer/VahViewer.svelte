@@ -14,7 +14,8 @@
 	import VahTableViewer from './components/VahTableViewer.svelte';
 	import type { TVahFile, TVahPanelOptions, TVahStyle, TVahViewerState } from './types';
 	import { getExampleVah } from './utils/getExampleVah';
-	import { parseVahContent } from './utils/utils';
+	import { parseVahContent } from './utils/vahParser';
+	import { serializeVahFile } from './utils/vahSerializer';
 
 	const vvState = $state<TVahViewerState>({
 		viewMode: 'grapher',
@@ -155,6 +156,34 @@
 			...style
 		};
 	};
+
+	const handleSaveFile = () => {
+		if (!viewedVahFile) return;
+		serializeVahFile(viewedVahFile)
+			.then((xml) => {
+				const fileName = viewedVahFile.name.toLowerCase().endsWith('.r21_transi')
+					? viewedVahFile.name
+					: `${viewedVahFile.name}.r21_transI`;
+
+				const blob = new Blob([xml], { type: '' });
+				const url = URL.createObjectURL(blob);
+
+				const a = document.createElement('a');
+				a.href = url;
+				a.download = fileName;
+				a.style.display = 'none';
+				document.body.appendChild(a);
+				a.click();
+				a.remove();
+
+				// Освобождаем object URL чуть позже, чтобы браузер успел начать скачивание
+				setTimeout(() => URL.revokeObjectURL(url), 1000);
+			})
+			.catch((e) => {
+				console.error(`Ошибка сериализации файла ${viewedVahFile.name}`);
+				console.error(e);
+			});
+	};
 </script>
 
 <div class="vah-viewer">
@@ -174,7 +203,7 @@
 		onChangeViewMode={(mode) => {
 			vvState.viewMode = mode;
 		}}
-		onSave={() => {}}
+		onSave={handleSaveFile}
 		onPrint={() => {}}
 	/>
 	{#if vvState.files.length}
