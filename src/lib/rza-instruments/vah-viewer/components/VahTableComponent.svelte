@@ -1,15 +1,12 @@
 <script lang="ts">
-	import type { TVahTable } from '../types';
+	import ColorSpan from '#lib/ui-kit/ColorSpan.svelte';
+	import type { TVahStyle, TVahTable } from '../types';
 
 	type TVahTableComponentProps = {
 		table: TVahTable;
 	};
 
 	const { table }: TVahTableComponentProps = $props();
-
-	const attachColor = (span: HTMLSpanElement) => {
-		span.style.backgroundColor = table.style.color;
-	};
 </script>
 
 {#snippet cell(value: string | number)}
@@ -20,21 +17,21 @@
 
 {#snippet row(values: [number | string, string, string], role: 'row' | 'head-row' = 'row')}
 	<div class="vah-table-row {role === 'head-row' ? 'vah-table-head' : null}">
-        {@render cell(values[0])}
+		{@render cell(values[0])}
 		{@render cell(values[1])}
 		{@render cell(values[2])}
 	</div>
 {/snippet}
 
-{#snippet datarow(name: string)}
+{#snippet datarow(name: string, style: TVahStyle)}
 	<div class="vah-table-row data-row">
-		<span class="color" {@attach attachColor}></span>
+		<ColorSpan {...style} />
 		<p class="g-main-text _g-font-main vah-table-datacell">{name}</p>
 	</div>
 {/snippet}
 
 <div class="vah-table" role="table">
-	{@render datarow(table.tableName)}
+	{@render datarow(table.tableName, table.style)}
 	{@render row(['№', 'Напряжение, В', 'Ток, А'], 'head-row')}
 	{#each table.points as { voltage, current }, index}
 		{@render row([index, voltage.toString(), current.toString()])}
@@ -96,15 +93,5 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-	}
-
-	.color {
-		display: block;
-		width: 50px;
-		min-width: 50px;
-		height: 4px;
-
-		border-radius: 2px;
-		background-color: var(--bg-main-color-0);
 	}
 </style>
