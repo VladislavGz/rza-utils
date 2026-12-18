@@ -83,7 +83,7 @@
 	</DropdownSelect>
 
 	{#if selectedTable}
-    <span class="selector"></span>
+		<span class="selector"></span>
 		<RadioSelect legend="Стиль линии">
 			<RadioSelectItem
 				onSelect={() => {
