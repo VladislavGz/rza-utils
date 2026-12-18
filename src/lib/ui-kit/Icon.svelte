@@ -4,7 +4,7 @@
 
 	type TIconProps = {
 		size?: TUiSize;
-		color?: 'main' | 'accent' | 'error';
+		color?: 'main' | 'accent' | 'error' | 'notification';
 		children: Snippet;
 	};
 
@@ -62,6 +62,10 @@
 
 		&._color-error {
 			fill: var(--icon-color-error);
+		}
+
+		&._color-notification {
+			fill: var(--icon-color-notification);
 		}
 	}
 </style>
