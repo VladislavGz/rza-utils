@@ -33,7 +33,7 @@
 	<ul class="list">
 		{#each data as table (table.id)}
 			<li class="item">
-				<ColorSpan color={table.style.color} style={table.style.lineStyle} />
+				<ColorSpan {...table.style} />
 				<IconButton
 					size="micro"
 					onClick={() => {
