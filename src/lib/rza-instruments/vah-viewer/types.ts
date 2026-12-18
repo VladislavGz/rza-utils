@@ -1,5 +1,5 @@
 import type { TLineStyle } from "../core/Phasor/types";
-import type { TVahViewPosition, TVahViewSettings } from "../core/Vah/types";
+import type { TVahViewPosition } from "../core/Vah/types";
 
 /**
  * Информация о файле
