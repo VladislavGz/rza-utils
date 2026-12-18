@@ -60,7 +60,7 @@ function parseStyle(el: Element): TVahStyle {
 /**
  * Синхронный парсер. Использует DOMParser — работает в браузере.
  */
-export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTable[] } {
+function parseVahText(text: string): { info: TVahFileInfo, data: TVahTable[] } {
     // Срезаем UTF-8 BOM, если он есть в начале строки
     const clean = text.replace(/^\uFEFF/, '');
 
@@ -87,6 +87,8 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
         organization: getAttr(infoEl, 'Organization'),
         dateTime: parseDateTime(getAttr(infoEl, 'DateTime')),
         deviceNumber: parseInt(getAttr(infoEl, 'DeviceNumber'), 10) || 0,
+        softwareVersion: getAttr(infoEl, 'SoftwareVersion'),
+        device: getAttr(infoEl, 'Device'),
     };
 
     // --- Таблицы (коллекции ВАХ) ---
@@ -149,7 +151,7 @@ export function parseVahText(text: string): { info: TVahFileInfo, data: TVahTabl
 }
 
 export async function parseVahContent(file: File): Promise<TVahContent> {
-    if (!file.name.endsWith('.r21_transI')) return {
+    if (!file.name.toLowerCase().endsWith('.r21_transi')) return {
         status: 'error',
         message: `Файл ${file.name} не может быть открыт, так как его формат не поддерживается`
     }
