@@ -9,7 +9,7 @@
 	import RadioSelectItem from '#lib/ui-kit/RadioSelect/RadioSelectItem.svelte';
 	import Range from '#lib/ui-kit/Range/Range.svelte';
 	import TextButton from '#lib/ui-kit/TextButton.svelte';
-	import type { TVahTable } from '../types';
+	import type { TVahStyle, TVahTable } from '../types';
 
 	type TVahSettingsProps = {
 		data: TVahTable[];
