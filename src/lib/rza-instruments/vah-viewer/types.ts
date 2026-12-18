@@ -11,6 +11,8 @@ export type TVahFileInfo = {
     organization: string;
     dateTime: Date;
     deviceNumber: number;
+    softwareVersion: string;
+    device: string;
 }
 
 /**
