@@ -36,6 +36,11 @@
 	const nonSelectedData = $derived.by<TVahTable[]>(() => {
 		return data.filter((table) => table.id !== selectedTable?.id);
 	});
+
+	const lineStyleNames: Record<TLineStyle, string> = {
+		solid: 'сплошная',
+		dashed: 'пунктирная'
+	};
 </script>
 
 {#snippet tableElem(table: TVahTable)}
@@ -49,11 +54,7 @@
 	<div class="line-style-elem">
 		<ColorSpan {...style} />
 		<Paragraph>
-			{#if style === 'dashed'}
-				пунктирная
-			{:else}
-				сплошная
-			{/if}
+			{lineStyleNames[style.lineStyle]}
 		</Paragraph>
 	</div>
 {/snippet}
