@@ -133,7 +133,7 @@
 						mode="normal"
 						tooltipMessage="Печать"
 						tooltipPlacment="bottom"
-						onClick={onSave}
+						onClick={onPrint}
 					>
 						<PrintSVG />
 					</ToolbarButton>
@@ -141,7 +141,7 @@
 						mode="normal"
 						tooltipMessage="Сохранить"
 						tooltipPlacment="bottom"
-						onClick={onPrint}
+						onClick={onSave}
 					>
 						<SaveSVG />
 					</ToolbarButton>
