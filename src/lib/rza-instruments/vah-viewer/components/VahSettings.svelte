@@ -40,14 +40,14 @@
 
 {#snippet tableElem(table: TVahTable)}
 	<div class="table-elem">
-		<ColorSpan color={table.style.color} style={table.style.lineStyle} />
+		<ColorSpan {...table.style} />
 		<Paragraph>{table.tableName}</Paragraph>
 	</div>
 {/snippet}
 
-{#snippet lineStyleElem(style: TLineStyle, color: string)}
+{#snippet lineStyleElem(style: TVahStyle)}
 	<div class="line-style-elem">
-		<ColorSpan {color} {style} />
+		<ColorSpan {...style} />
 		<Paragraph>
 			{#if style === 'dashed'}
 				пунктирная
@@ -91,7 +91,10 @@
 				}}
 				isActive={selectedTable.style.lineStyle === 'solid'}
 			>
-				{@render lineStyleElem('solid', selectedTable.style.color)}
+				{@render lineStyleElem({
+					...selectedTable.style,
+					lineStyle: 'solid'
+				})}
 			</RadioSelectItem>
 			<RadioSelectItem
 				onSelect={() => {
@@ -99,7 +102,10 @@
 				}}
 				isActive={selectedTable.style.lineStyle === 'dashed'}
 			>
-				{@render lineStyleElem('dashed', selectedTable.style.color)}
+				{@render lineStyleElem({
+					...selectedTable.style,
+					lineStyle: 'dashed'
+				})}
 			</RadioSelectItem>
 		</RadioSelect>
 
